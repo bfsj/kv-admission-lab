@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "probe_output_consistency.py",
+    "--data",
+    "/data/optics/JD/SN/cache-v2-final-Vo1tAFZh/data",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--output",
+    "probe.jsonl"
+  ],
+  "device": 0,
+  "cwd": "/data/optics/JD/SN/output-truth-UWA5uZlM/attempt2",
+  "start": 1795961730.648431,
+  "ok": false,
+  "uuid": "GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020",
+  "process_group": 1599960,
+  "exit": 1,
+  "reason": "RuntimeError('experiment exit 1')",
+  "end": 1795961754.4342337
+}

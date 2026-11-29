@@ -1,0 +1,10 @@
+  File "/data/optics/JD/SN/output-truth-UWA5uZlM/probe_output_consistency.py", line 53
+    rank=1+int((scores>scores[i]).sum()), tied=int((scores==scores[i]).sum())) for i in candidates)
+                                                                                                  ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '{' on line 52
+Traceback (most recent call last):
+  File "/data/optics/JD/SN/output-truth-UWA5uZlM/gpu_watch.py", line 90, in <module>
+    main()
+  File "/data/optics/JD/SN/output-truth-UWA5uZlM/gpu_watch.py", line 71, in main
+    raise RuntimeError(f"experiment exit {child.returncode}")
+RuntimeError: experiment exit 1

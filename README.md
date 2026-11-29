@@ -1,8 +1,14 @@
 # KV Admission Lab
 
+[项目一页纸](OVERVIEW.md) · [八轮逐轮对照](results/cache-v2-repeat/README.md) · [101/128 的逐例诊断](results/output-consistency/README.md)。从仓库根目录运行 `python -B verify_release.py` 可在临时副本中复核随附的原始数据。
+
+**[v2 服务调度与验证](V2.md)** 汇总 Qwen3-4B 的双副本选卡、分块调度与前缀复用、双卡架构对照及故障恢复。复现和逐请求数据随各实验保存。
+
 [RTX 4090 单卡与双副本实测](results/replicas.md) · [36 组原始数据](results/rtx4090-replicas.json)
 
 [容量边界与逐请求超时归因](results/capacity.md) · [长短中文请求的路由对照](results/routing.md) · [流式 API 与断开回收](serving.md)
+
+[Qwen3-4B 服务实验：九条输出流、混合调度、双卡路由与 HTTP 过载](results/serving-study-20261129.md)
 
 一个面向单个 LLM 推理 worker 的接纳调度实验。多条请求可以复用同一段提示词的 KV，但命中缓存的请求插队也会增加冷请求的等待时间。这个实验固定到达流量、生成长度和 KV 页数，比较三种排队规则。
 
