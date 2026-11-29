@@ -1,0 +1,56 @@
+test_correct_hit_count_does_not_hide_wrong_physical_page (test_cache_evidence.WorkerPageAuditTests.test_correct_hit_count_does_not_hide_wrong_physical_page) ... ok
+test_duplicate_request_cannot_substitute_for_missing_record (test_cache_evidence.WorkerPageAuditTests.test_duplicate_request_cannot_substitute_for_missing_record) ... ok
+test_worker_can_finish_requests_out_of_order (test_cache_evidence.WorkerPageAuditTests.test_worker_can_finish_requests_out_of_order) ... ok
+test_first_page_is_shared_only_when_enabled (test_cache_policy.CacheSwitchTests.test_first_page_is_shared_only_when_enabled) ... /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ok
+test_interaction_pairs_before_aggregating (test_check_mixed_study.MixedAuditTests.test_interaction_pairs_before_aggregating) ... ok
+test_recompute_event_crossings_and_slo (test_check_mixed_study.MixedAuditTests.test_recompute_event_crossings_and_slo) ... ok
+test_reference_scores_require_matching_prefix (test_check_mixed_study.MixedAuditTests.test_reference_scores_require_matching_prefix) ... ok
+test_window_without_gpu_sample_is_unknown (test_check_mixed_study.MixedAuditTests.test_window_without_gpu_sample_is_unknown) ... ok
+test_decode_and_partial_prefill_share_one_step (test_chunked_prefill.ChunkedPrefillTests.test_decode_and_partial_prefill_share_one_step) ... ok
+test_mixed_ipc_positions_page_tables_and_slots (test_chunked_prefill.ChunkedPrefillTests.test_mixed_ipc_positions_page_tables_and_slots) ... ok
+test_preempted_decode_can_resume_past_a_partly_cached_prompt (test_chunked_prefill.ChunkedPrefillTests.test_preempted_decode_can_resume_past_a_partly_cached_prompt) ... ok
+test_prefix_shared_only_after_page_completed (test_chunked_prefill.ChunkedPrefillTests.test_prefix_shared_only_after_page_completed) ... ok
+test_bad_request_and_cursor_are_separate (test_event_journal.EventJournalTests.test_bad_request_and_cursor_are_separate) ... ok
+test_restart_preserves_finished_stream_and_closes_open_stream_once (test_event_journal.EventJournalTests.test_restart_preserves_finished_stream_and_closes_open_stream_once) ... ok
+test_single_writer_and_terminal_event_is_idempotent (test_event_journal.EventJournalTests.test_single_writer_and_terminal_event_is_idempotent) ... ok
+test_public_generation_and_replay_with_both_scheduler_switches (test_fault_service.HTTPPolicyTests.test_public_generation_and_replay_with_both_scheduler_switches) ... Executing <Task pending name='Task-2' coro=<HTTPPolicyTests.test_public_generation_and_replay_with_both_scheduler_switches() running at /data/optics/JD/SN/cache-v2-final-Vo1tAFZh/regression/test_fault_service.py:37> cb=[_run_until_complete_cb() at /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/asyncio/base_events.py:181] created at /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/asyncio/runners.py:100> took 0.157 seconds
+ok
+test_maximum_gap_after_injection_need_not_be_first (test_nine_streams.TestNineStreams.test_maximum_gap_after_injection_need_not_be_first) ... ok
+test_paired_inputs_keep_nine_incumbents_and_short_prefix (test_nine_streams.TestNineStreams.test_paired_inputs_keep_nine_incumbents_and_short_prefix) ... ok
+test_paired_order_covers_all_positions_twice (test_nine_streams.TestNineStreams.test_paired_order_covers_all_positions_twice) ... ok
+test_aged_request_cannot_take_decode_reserve (test_replay.ReplayTests.test_aged_request_cannot_take_decode_reserve) ... ok
+test_aging_promotes_cold_head (test_replay.ReplayTests.test_aging_promotes_cold_head) ... ok
+test_pressure_and_determinism (test_replay.ReplayTests.test_pressure_and_determinism) ... ok
+test_rejection_and_queue_deadline (test_replay.ReplayTests.test_rejection_and_queue_deadline) ... ok
+test_shared_page_survives_one_release_and_can_be_evicted (test_replay.ReplayTests.test_shared_page_survives_one_release_and_can_be_evicted) ... ok
+test_affinity_breaks_near_ties_and_avoids_backlog (test_replica.ReplicaTests.test_affinity_breaks_near_ties_and_avoids_backlog) ... ok
+test_guard_counts_pinned_prefix_only_once (test_replica.ReplicaTests.test_guard_counts_pinned_prefix_only_once) ... ok
+test_router_and_allocator_agree_at_the_first_page_boundary (test_replica.ReplicaTests.test_router_and_allocator_agree_at_the_first_page_boundary) ... ok
+test_detects_missing_and_reordered_requests (test_result_files.ArchiveTests.test_detects_missing_and_reordered_requests) ... ok
+test_recomputes_all_labels (test_result_files.ArchiveTests.test_recomputes_all_labels) ... ok
+test_disconnect_inflight_defers_release_and_queue_limit_recovers (test_stream.StreamTests.test_disconnect_inflight_defers_release_and_queue_limit_recovers) ... ok
+test_eos_and_validation (test_stream.StreamTests.test_eos_and_validation) ... ok
+test_independent_replica_finishes_while_first_is_blocked (test_stream.StreamTests.test_independent_replica_finishes_while_first_is_blocked) ... ok
+test_shared_page_survives_cancellation (test_stream.StreamTests.test_shared_page_survives_cancellation) ... ok
+test_sse_order_and_length (test_stream.StreamTests.test_sse_order_and_length) ... ok
+test_utf8_split_across_tokens_and_final_incomplete_byte (test_stream.StreamTests.test_utf8_split_across_tokens_and_final_incomplete_byte) ... ok
+test_worker_error_terminates_streams_and_rejects_new_work (test_stream.StreamTests.test_worker_error_terminates_streams_and_rejects_new_work) ... ok
+test_burst_and_service_recovery_over_http (test_stream_load_probe.LoadProbeTests.test_burst_and_service_recovery_over_http) ... ok
+test_failed_200_and_rejections_have_distinct_denominators (test_stream_load_probe.LoadProbeTests.test_failed_200_and_rejections_have_distinct_denominators) ... ok
+test_capacity_requires_every_repeat (test_studies.StudyTests.test_capacity_requires_every_repeat) ... ok
+test_deadline_boundaries_and_four_counters (test_studies.StudyTests.test_deadline_boundaries_and_four_counters) ... ok
+test_router_prices_prompt_backlog_and_verified_prefix (test_studies.StudyTests.test_router_prices_prompt_backlog_and_verified_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 7.470s
+
+OK
+test_corrupt_page_or_duplicate_first_token_rejected (pd_test.PDSamples.test_corrupt_page_or_duplicate_first_token_rejected) ... ok
+test_transfer_charged_once_and_first_emission_has_own_worker (pd_test.PDSamples.test_transfer_charged_once_and_first_emission_has_own_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

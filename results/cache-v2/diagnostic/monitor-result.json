@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-B",
+    "-s",
+    "probe.py",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--dataset",
+    "/data/optics/JD/SN/cache-v2-final-Vo1tAFZh/data",
+    "--output",
+    "records.jsonl"
+  ],
+  "device": 1,
+  "cwd": "/data/optics/JD/SN/cache-v2-identity-YvTzmmAF",
+  "start": 1795960363.3514977,
+  "ok": true,
+  "uuid": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "process_group": 1592920,
+  "exit": 0,
+  "end": 1795960399.518564
+}

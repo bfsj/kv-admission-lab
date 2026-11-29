@@ -1,0 +1,58 @@
+{
+  "trace_sha256": "ef8ebc588a8bdb9e292c611fa1d9be8d4ee8f13180452345aba8ce2986085f63",
+  "model": "/data/optics/JD/SN/models/Qwen3-4B",
+  "seed": 17,
+  "rate": 36,
+  "page_tokens": 256,
+  "pages": 16,
+  "max_seqs": 16,
+  "arms": [
+    [
+      128,
+      false,
+      false
+    ],
+    [
+      128,
+      false,
+      true
+    ],
+    [
+      128,
+      true,
+      false
+    ],
+    [
+      128,
+      true,
+      true
+    ],
+    [
+      512,
+      false,
+      false
+    ],
+    [
+      512,
+      false,
+      true
+    ],
+    [
+      512,
+      true,
+      false
+    ],
+    [
+      512,
+      true,
+      true
+    ]
+  ],
+  "trials": 4,
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "flash-attn": "2.8.3.post1",
+    "transformers": "4.57.6"
+  },
+  "mask": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99"
+}

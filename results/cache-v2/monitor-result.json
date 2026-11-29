@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-Bs",
+    "cache_factorial.py",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--count",
+    "128",
+    "--trials",
+    "4",
+    "--out",
+    "data"
+  ],
+  "device": 2,
+  "cwd": "/data/optics/JD/SN/cache-v2-final-Vo1tAFZh",
+  "start": 1795959920.2253397,
+  "ok": true,
+  "uuid": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+  "process_group": 1585104,
+  "exit": 0,
+  "end": 1795960695.4366024
+}

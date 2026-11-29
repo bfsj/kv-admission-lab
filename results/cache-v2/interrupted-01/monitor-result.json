@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-Bs",
+    "cache_factorial.py",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--out",
+    "data"
+  ],
+  "device": 2,
+  "cwd": "/data/optics/JD/SN/cache-factorial-9xwZgIyO",
+  "start": 1795959492.7111762,
+  "ok": false,
+  "uuid": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+  "process_group": 1580563,
+  "exit": -15,
+  "reason": "RuntimeError('experiment exit -15')",
+  "end": 1795959558.6163452
+}

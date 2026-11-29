@@ -1,0 +1,28 @@
+{
+  "run_root": "/data/optics/JD/SN/cache-v2-final-Vo1tAFZh",
+  "source_sha256": {
+    "cache_factorial.py": "eccec2f86365aaec9b709218cd6683f054b64d2edf4a376e7ae97a8263d47196",
+    "cache_policy.py": "278b6912736010e1186603df23acce202349d9486c54d1f5008dd37fa1555ba2",
+    "mixed_study.py": "43e084acd4a46d9c8043588e822f35b7105c060ed92ce0fa98b3f6880cee1d97",
+    "nano_worker.py": "2bfc9f502bd48afc881111f6a0e85b4307524f671c6faaecdc7e4138bdb9a273",
+    "gpu_watch.py": "1f071b484d10cdaf563e084ddc46cacb9181fa75a476e38bff2d89bef3f2146d",
+    "nine_streams.py": "958581caa1e5ce7cc26daba1618e5c7c76a235296d1aab1e024deab2e2b0a105",
+    "replica_bench.py": "24167e891f5b1582aa82a64f1d85ef8857863c9205053a672f01a8a0aa9d780a",
+    "replay.py": "33fca2ecebc6f32f7ce918cf239e062757fc201b05e2a97227286728aff411a6",
+    "workload.py": "6292f5ef7da17368bdd3e399a5766426e2a9282c711415a5492ce4fe6985d49d",
+    "chunked_prefill.py": "293f0cc609c867a69162291b5cd95ef98ab32629a16d7a6cb6a8e9e039b11baf",
+    "replica_audit.py": "b32cacd6e74fff605a0568a53d699515be3f1ea1d7629eef4e03c6735cf866ac",
+    "routing_study.py": "453e1a43a9abd91ed16cba950d91622f165193f6f97669320c7d1a8ddba606c4",
+    "capacity_study.py": "1e54478e554a9559d83af89b2c25a93fa28c5713b513c85a537c76d00d20e961",
+    "admission.py": "cd08ec1415a0995b12ed25bf5a25a7971932d5e5c0aa4d3ce95c1dce84134ef0"
+  },
+  "model_config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+  "host": "quserver",
+  "upstream_commit": "bb823b3e06983d71485a8e1f23715ebd87d98ef8",
+  "driver": [
+    "0, NVIDIA GeForce RTX 4090, 595.99.02, GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020",
+    "1, NVIDIA GeForce RTX 4090, 595.99.02, GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+    "2, NVIDIA GeForce RTX 4090, 595.99.02, GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99"
+  ]
+}
