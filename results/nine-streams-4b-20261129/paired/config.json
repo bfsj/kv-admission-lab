@@ -1,0 +1,41 @@
+{
+  "model": "/data/optics/JD/SN/models/Qwen3-4B",
+  "pages": 16,
+  "page_size": 256,
+  "max_model_len": 1024,
+  "max_num_seqs": 16,
+  "old_inputs": 12,
+  "old_output": 24,
+  "old_streams": 9,
+  "inserted_after": 8,
+  "new_inputs": {
+    "none": 0,
+    "short": 64,
+    "long": 768
+  },
+  "new_output": 8,
+  "policies": {
+    "stock128": 128,
+    "mixed128": 128
+  },
+  "trials": 6,
+  "start_unix": 1795957719.5912957,
+  "warmup_seed": 1,
+  "trial_seeds": [
+    291,
+    292,
+    293,
+    294,
+    295,
+    296
+  ],
+  "workers": [
+    {
+      "device": 0,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "torch": "2.11.0+cu128",
+      "dtype": "torch.bfloat16",
+      "kv_bytes": 603979776
+    }
+  ]
+}

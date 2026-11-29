@@ -1,0 +1,100 @@
+{
+  "arms": [
+    {
+      "guarded": false,
+      "mixed": false,
+      "emitted": 41,
+      "exact": 41,
+      "min_cosine": 0.9998247027397156,
+      "mixed_positions": 0,
+      "first_cached_tokens": 256,
+      "differences": []
+    },
+    {
+      "guarded": false,
+      "mixed": true,
+      "emitted": 41,
+      "exact": 40,
+      "min_cosine": 0.9998409748077393,
+      "mixed_positions": 16,
+      "first_cached_tokens": 256,
+      "differences": [
+        {
+          "step": 7,
+          "id": 1,
+          "output_step": 5,
+          "mixed_batch": true,
+          "role": "decode",
+          "expected": 220,
+          "predicted": 11995,
+          "reference_top5_ids": [
+            220,
+            11995,
+            320,
+            856,
+            384
+          ],
+          "reference_top5_scores": [
+            19.125,
+            19.125,
+            18.375,
+            18.125,
+            17.25
+          ],
+          "reference_score_of_prediction": 19.125,
+          "cosine": 0.9999744892120361
+        }
+      ]
+    },
+    {
+      "guarded": true,
+      "mixed": false,
+      "emitted": 41,
+      "exact": 41,
+      "min_cosine": 0.9998247027397156,
+      "mixed_positions": 0,
+      "first_cached_tokens": 256,
+      "differences": []
+    },
+    {
+      "guarded": true,
+      "mixed": true,
+      "emitted": 41,
+      "exact": 40,
+      "min_cosine": 0.9998409748077393,
+      "mixed_positions": 16,
+      "first_cached_tokens": 256,
+      "differences": [
+        {
+          "step": 7,
+          "id": 1,
+          "output_step": 5,
+          "mixed_batch": true,
+          "role": "decode",
+          "expected": 220,
+          "predicted": 11995,
+          "reference_top5_ids": [
+            220,
+            11995,
+            320,
+            856,
+            384
+          ],
+          "reference_top5_scores": [
+            19.125,
+            19.125,
+            18.375,
+            18.125,
+            17.25
+          ],
+          "reference_score_of_prediction": 19.125,
+          "cosine": 0.9999744892120361
+        }
+      ]
+    }
+  ],
+  "samples": 40,
+  "baseline": 15,
+  "uuid": "GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020",
+  "max_sampling_interval_s": 1.1986987590789795
+}

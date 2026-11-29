@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-B",
+    "../nine_streams.py",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--policies",
+    "stock128",
+    "mixed128",
+    "--output",
+    "data"
+  ],
+  "device": 2,
+  "cwd": "/data/optics/JD/SN/nine-streams-ilIDNZ/paired",
+  "start": 1795957696.5390477,
+  "ok": true,
+  "uuid": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+  "process_group": 1561373,
+  "exit": 0,
+  "end": 1795957768.579876
+}

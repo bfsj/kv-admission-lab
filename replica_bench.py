@@ -17,6 +17,7 @@ from nanovllm.engine.scheduler import Scheduler
 from nanovllm.engine.sequence import Sequence
 from nanovllm.sampling_params import SamplingParams
 
+from chunked_prefill import schedule_chunks
 from nano_worker import worker
 from replay import p95
 from workload import Request, fingerprint
@@ -57,10 +58,13 @@ class GuardBlocks(BlockManager):
 
 
 class MeasuredScheduler(Scheduler):
-    def __init__(self, config, guarded):
+    def __init__(self, config, guarded, chunk_budget=None):
         super().__init__(config)
         self.guarded = guarded
         self.preemptions = 0
+        if chunk_budget is not None and not 1 <= chunk_budget <= config.max_num_batched_tokens:
+            raise ValueError("chunk_budget must fit within max_num_batched_tokens")
+        self.chunk_budget = chunk_budget
         if guarded:
             self.block_manager = GuardBlocks(config, self.running)
 
@@ -68,7 +72,7 @@ class MeasuredScheduler(Scheduler):
         self.preemptions += 1
         super().preempt(seq)
 
-    def schedule(self):
+    def prefer_cached_waiter(self):
         if self.guarded and self.waiting:
             head = self.waiting[0]
             if not head.block_table and monotonic() - head.arrival < 0.1:
@@ -76,6 +80,11 @@ class MeasuredScheduler(Scheduler):
                 best = max(candidates, key=self.block_manager.can_allocate)
                 self.waiting.remove(best)
                 self.waiting.appendleft(best)
+
+    def schedule(self):
+        if self.chunk_budget is not None:
+            return schedule_chunks(self, self.chunk_budget)
+        self.prefer_cached_waiter()
         return super().schedule()
 
 
@@ -96,7 +105,8 @@ def route_request(mode, rid, loads, schedulers, prefix, key, length):
     cached = []
     for scheduler in schedulers:
         bm = scheduler.block_manager
-        page = bm.hash_to_block_id.get(key) if len(prefix) == PAGE else None
+        # Upstream always computes the last prompt block to produce its logits.
+        page = bm.hash_to_block_id.get(key) if length > PAGE and len(prefix) == PAGE else None
         cached.append(page is not None and bm.blocks[page].token_ids == prefix)
     if mode == "affinity":
         return destination(mode, rid, loads, cached)
@@ -128,13 +138,16 @@ def verdict(first_ms, max_gap_ms, first_limit, gap_limit):
     return "gap_only" if max_gap_ms > gap_limit else "met"
 
 
-def replay(trace, conns, config, policy, routing, ttft_limit, gap_limit, rows=None):
-    schedulers = [MeasuredScheduler(config, policy == "guarded") for _ in conns]
+def replay(trace, conns, config, policy, routing, ttft_limit, gap_limit, rows=None, *,
+           chunk_budget=None, record_times=False):
+    schedulers = [MeasuredScheduler(config, policy == "guarded", chunk_budget) for _ in conns]
     loads = [0] * len(conns)
     totals = loads.copy()
     pending = {}
     events, outputs = {}, {}
     cursor = hits = recomputed = peak_batch = 0
+    mixed_batches = mixed_decode_tokens = mixed_prefill_tokens = 0
+    partial_prefill_chunks = max_scheduled_tokens = 0
     # Hash prompt keys before starting the service clock (tokenized ingress).
     key_hash = [BlockManager.compute_hash(r.prompt[:PAGE]) for r in trace]
     start = monotonic()
@@ -162,11 +175,21 @@ def replay(trace, conns, config, policy, routing, ttft_limit, gap_limit, rows=No
                 continue
             batch, prefill = scheduler.schedule()
             peak_batch = max(peak_batch, len(batch))
+            if chunk_budget is not None:
+                step_tokens = sum(s.num_scheduled_tokens for s in batch)
+                decodes = sum(not s.is_prefill for s in batch)
+                max_scheduled_tokens = max(max_scheduled_tokens, step_tokens)
+                if prefill and decodes:
+                    mixed_batches += 1
+                    mixed_decode_tokens += decodes
+                    mixed_prefill_tokens += step_tokens - decodes
+                partial_prefill_chunks += sum(
+                    s.is_prefill and s.num_cached_tokens + s.num_scheduled_tokens < len(s) for s in batch)
             for seq in batch:
                 if seq.submitted is None:
                     seq.submitted = monotonic()
-                    hits += int(prefill and seq.num_cached_tokens >= PAGE)
-                if prefill:
+                    hits += int(seq.is_prefill and seq.num_cached_tokens >= PAGE)
+                if seq.is_prefill:
                     recomputed += min(seq.num_scheduled_tokens, max(0, seq.high_water-seq.num_cached_tokens))
                 seq.high_water = max(seq.high_water, seq.num_cached_tokens + seq.num_scheduled_tokens)
             conn.send((batch, prefill))
@@ -199,6 +222,8 @@ def replay(trace, conns, config, policy, routing, ttft_limit, gap_limit, rows=No
             rows.append(dict(id=r.id, cohort=r.cohort, arrival_ms=r.arrival_ms,
                              input_tokens=len(r.prompt), generated=len(outputs[r.id][0]),
                              wait_ms=outputs[r.id][1], ttft_ms=ttft, max_gap_ms=gap, slo=outcome))
+            if record_times:
+                rows[-1]["token_times_ms"] = events[r.id]
     passed = categories["met"]
     tokens = [outputs[r.id][0] for r in trace]
     if any(len(t) != r.output_tokens for t,r in zip(tokens,trace)):
@@ -210,6 +235,10 @@ def replay(trace, conns, config, policy, routing, ttft_limit, gap_limit, rows=No
                  cold_wait_p95_ms=p95([outputs[r.id][1] for r in trace if r.cohort == "cold"]),
                  slo_breakdown=categories, peak_batch=peak_batch, preemptions=sum(s.preemptions for s in schedulers),
                  recomputed_tokens=recomputed)
+    if chunk_budget is not None:
+        stats.update(chunk_budget=chunk_budget, mixed_batches=mixed_batches,
+                     mixed_decode_tokens=mixed_decode_tokens, mixed_prefill_tokens=mixed_prefill_tokens,
+                     partial_prefill_chunks=partial_prefill_chunks, max_scheduled_tokens=max_scheduled_tokens)
     return stats, tokens
 
 
@@ -255,11 +284,14 @@ def main():
     p.add_argument("--interval-ms", type=float, default=110)
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--chunk-budget", type=int, help="Enable decode-first mixed prefill with this token budget")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     if (len(set(args.devices)) != len(args.devices) or min(args.devices) < 0 or
             args.pages < 3 or min(args.count, args.repeats, args.interval_ms) <= 0):
         p.error("provide distinct GPUs, at least 3 pages and positive run dimensions")
+    if args.chunk_budget is not None and not 1 <= args.chunk_budget <= 4096:
+        p.error("chunk budget must be between 1 and 4096")
     config = Config(args.model, max_num_batched_tokens=4096, max_model_len=1024,
                     max_num_seqs=16, num_kvcache_blocks=args.pages)
     report = dict(model=Path(args.model).name, pages_per_gpu=args.pages, page_size=PAGE,
@@ -268,7 +300,8 @@ def main():
     with replicas(args.devices, args.model, args.pages) as (conns, metadata):
         report["workers"] = metadata
         for conn in conns:
-            replay(traffic(32, 91, True, 1), [conn], config, "guarded", "rr", 250, 100)
+            replay(traffic(32, 91, True, 1), [conn], config, "guarded", "rr", 250, 100,
+                   chunk_budget=args.chunk_budget)
         layouts = [(1, "stock", "rr"), (1, "guarded", "rr")]
         if len(conns) > 1:
             layouts += [(len(conns), "stock", "rr")] + [
@@ -279,7 +312,8 @@ def main():
             for rep in range(args.repeats):
                 order = layouts if rep % 2 == 0 else layouts[::-1]
                 for n, policy, router in order:
-                    stats, tokens = replay(trace, conns[:n], config, policy, router, 250, 100)
+                    stats, tokens = replay(trace, conns[:n], config, policy, router, 250, 100,
+                                           chunk_budget=args.chunk_budget)
                     if reference is None:
                         reference = tokens
                     stats.update(profile="mixed" if mixed else "unique", trial=rep+1,

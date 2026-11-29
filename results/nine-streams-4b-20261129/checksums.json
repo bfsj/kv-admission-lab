@@ -1,0 +1,17 @@
+{
+  "baseline/cases.jsonl.gz": "645430ffa1a23da46e2c3c0919712f2b22d93a8ad91a5c223aade0fe5686e1b8",
+  "baseline/gpu.jsonl": "c288c60610eb76983583aac7b8685a3a78745e2a58319c6ff2c8a847b63b620e",
+  "baseline/run.log": "9230e9da538586d2e29fb359768934a0f9448608aa751e329c2504d045b016ac",
+  "baseline/monitor-result.json": "81e3970bcc6a297d99997fe468c4d94c16a65d5946660357ffa251d5688ff031",
+  "baseline/data/config.json": "350b5f8f6a2bb8b93957a1c7258ac57caebc0d8a3c435ff4085566d63ef12547",
+  "paired/cases.jsonl.gz": "f70077947d5d3af5bd65a1845cdb2345ba0e90ab2a8ad340a033ab58aeb10771",
+  "paired/gpu.jsonl": "dc5ba59d80a542c252cd41c58f31c1447f504152169c8e2ae98bae1987301540",
+  "paired/run.log": "7c6e377b637b5948eae9e3599ae53337ffed0106af3f2eab5044872e77647848",
+  "paired/monitor-result.json": "61aee223395b7ff72d7de649b86c7cfbec7c5922438511989fd116969ab933c1",
+  "paired/data/config.json": "92515d256f2d8af3664b2afcec64ea335a9688488ad31db5ee84896e36071868",
+  "mixed-src/nano_worker.py": "2bfc9f502bd48afc881111f6a0e85b4307524f671c6faaecdc7e4138bdb9a273",
+  "mixed-src/replica_bench.py": "24167e891f5b1582aa82a64f1d85ef8857863c9205053a672f01a8a0aa9d780a",
+  "mixed-src/chunked_prefill.py": "293f0cc609c867a69162291b5cd95ef98ab32629a16d7a6cb6a8e9e039b11baf",
+  "nine_streams.py": "958581caa1e5ce7cc26daba1618e5c7c76a235296d1aab1e024deab2e2b0a105",
+  "gpu_watch.py": "1f071b484d10cdaf563e084ddc46cacb9181fa75a476e38bff2d89bef3f2146d"
+}

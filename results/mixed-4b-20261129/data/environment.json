@@ -1,0 +1,39 @@
+{
+  "model": "Qwen3-4B",
+  "model_path": "/data/optics/JD/SN/models/Qwen3-4B",
+  "trace_sha256": "9a2079d3e20ba94dad1a68e651547a0d9d4b69ec3cf56f3375467a1788fe9aff",
+  "seed": 17,
+  "target_rps": 36,
+  "pages": 16,
+  "budget": 128,
+  "trace_count": 96,
+  "reference_count": 96,
+  "host": "quserver",
+  "wall_start": 1795957809.7838595,
+  "gpu_mask": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "flash-attn": "2.8.3.post1",
+    "triton": "3.6.0"
+  },
+  "source_sha256": {
+    "mixed_study.py": "43e084acd4a46d9c8043588e822f35b7105c060ed92ce0fa98b3f6880cee1d97",
+    "replica_bench.py": "24167e891f5b1582aa82a64f1d85ef8857863c9205053a672f01a8a0aa9d780a",
+    "nano_worker.py": "2bfc9f502bd48afc881111f6a0e85b4307524f671c6faaecdc7e4138bdb9a273",
+    "chunked_prefill.py": "293f0cc609c867a69162291b5cd95ef98ab32629a16d7a6cb6a8e9e039b11baf",
+    "replica_audit.py": "b32cacd6e74fff605a0568a53d699515be3f1ea1d7629eef4e03c6735cf866ac",
+    "routing_study.py": "453e1a43a9abd91ed16cba950d91622f165193f6f97669320c7d1a8ddba606c4",
+    "gpu_watch.py": "1f071b484d10cdaf563e084ddc46cacb9181fa75a476e38bff2d89bef3f2146d"
+  },
+  "model_config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "cards": [
+    {
+      "device": 0,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "torch": "2.11.0+cu128",
+      "dtype": "torch.bfloat16",
+      "kv_bytes": 603979776
+    }
+  ]
+}

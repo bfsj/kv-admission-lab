@@ -9,6 +9,8 @@ from nanovllm.engine.model_runner import ModelRunner
 from nanovllm.models.qwen3 import Qwen3ForCausalLM
 from nanovllm.utils.loader import load_model
 
+from chunked_prefill import DecodeQuery
+
 
 class ReplicaRunner(ModelRunner):
     def __init__(self, config, device, pages):
@@ -54,6 +56,10 @@ def worker(conn, device, model, pages):
             seqs, prefill = message
             for seq in seqs:
                 seq.temperature = 1.0
+            if prefill and not seqs[0].token_ids:
+                # Decode rows lead mixed batches. Their IPC representation has
+                # last_token only; K/V for earlier positions is already paged.
+                seqs = [s if s.token_ids else DecodeQuery(s) for s in seqs]
             conn.send(("tokens", runner.run(seqs, prefill)))
     except BaseException:
         conn.send(("error", traceback.format_exc()))
