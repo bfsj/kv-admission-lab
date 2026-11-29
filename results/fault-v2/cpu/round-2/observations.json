@@ -1,0 +1,606 @@
+{
+  "before": {
+    "pid": 1580836,
+    "workers": [
+      1580973,
+      1580974
+    ],
+    "cards": [],
+    "port": 34239,
+    "long_input": 780
+  },
+  "after": {
+    "pid": 1581062,
+    "workers": [
+      1581121,
+      1581122
+    ],
+    "cards": [],
+    "port": 34239,
+    "long_input": 780
+  },
+  "first_boot_ms": 5705.979240126908,
+  "restart_ms": 6277.0218648947775,
+  "injection_unix": {
+    "worker_kill": 1795959523.8424785,
+    "worker_error_received": 1795959523.8451602,
+    "cancel_inflight": 1795959524.6207247,
+    "gateway_kill": 1795959524.9939244,
+    "restarted_healthy": 1795959531.3355017
+  },
+  "failed_stream_terminal_ms": 2.680527977645397,
+  "checkpoints": [
+    {
+      "label": "one_failed",
+      "unix": 1795959524.341155,
+      "active": 0,
+      "cancelled": 0,
+      "completed": 1,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": false,
+          "failure": "EOFError",
+          "completed": 0,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 1,
+          "pinned": 0,
+          "free": 4
+        }
+      ]
+    },
+    {
+      "label": "pool_full_waiter",
+      "unix": 1795959524.62071,
+      "active": 2,
+      "cancelled": 0,
+      "completed": 2,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": false,
+          "failure": "EOFError",
+          "completed": 0,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 1,
+          "running": 1,
+          "healthy": true,
+          "failure": null,
+          "completed": 2,
+          "pinned": 4,
+          "free": 0
+        }
+      ]
+    },
+    {
+      "label": "pool_reclaimed",
+      "unix": 1795959524.86231,
+      "active": 0,
+      "cancelled": 1,
+      "completed": 3,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": false,
+          "failure": "EOFError",
+          "completed": 0,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 3,
+          "pinned": 0,
+          "free": 4
+        }
+      ]
+    },
+    {
+      "label": "restart_routes",
+      "unix": 1795959531.68918,
+      "active": 0,
+      "cancelled": 0,
+      "completed": 2,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 1,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 1,
+          "pinned": 0,
+          "free": 4
+        }
+      ]
+    }
+  ],
+  "worker_fault": {
+    "killed": 1,
+    "peer": 2,
+    "followup": 3,
+    "impacted": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": "answer"
+        }
+      },
+      {
+        "id": 2,
+        "event": "error",
+        "data": {
+          "message": "worker unavailable"
+        }
+      }
+    ],
+    "healthy": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": "answer"
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 4,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 5,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 6,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 7,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 8,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 9,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 10,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 11,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 12,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 13,
+        "event": "done",
+        "data": {
+          "reason": "length",
+          "generated": 12,
+          "text": "answer answer answer answer answer answer answer answer answer answer answer answer",
+          "text_tail": ""
+        }
+      }
+    ],
+    "follow": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": "answer"
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 4,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 5,
+        "event": "done",
+        "data": {
+          "reason": "length",
+          "generated": 4,
+          "text": "answer answer answer answer",
+          "text_tail": ""
+        }
+      }
+    ]
+  },
+  "page_pressure": {
+    "held": 4,
+    "waiting": 5,
+    "holder_journal": {
+      "request_id": 4,
+      "status": "cancelled",
+      "last_event": 2,
+      "events": [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": "answer"
+          }
+        },
+        {
+          "id": 2,
+          "event": "cancelled",
+          "data": {
+            "message": "stream closed"
+          }
+        }
+      ]
+    },
+    "waiter": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": "answer"
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 4,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 5,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 6,
+        "event": "done",
+        "data": {
+          "reason": "length",
+          "generated": 5,
+          "text": "answer answer answer answer answer",
+          "text_tail": ""
+        }
+      }
+    ],
+    "oversized": 400
+  },
+  "gateway_restart": {
+    "request": 6,
+    "received": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": "answer"
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 2,
+          "text": " answer"
+        }
+      }
+    ],
+    "full": {
+      "request_id": 6,
+      "status": "error",
+      "last_event": 4,
+      "events": [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": "answer"
+          }
+        },
+        {
+          "id": 2,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 3,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 4,
+          "event": "error",
+          "data": {
+            "message": "gateway restarted"
+          }
+        }
+      ]
+    },
+    "after_cursor": {
+      "request_id": 6,
+      "status": "error",
+      "last_event": 4,
+      "events": [
+        {
+          "id": 4,
+          "event": "error",
+          "data": {
+            "message": "gateway restarted"
+          }
+        }
+      ]
+    },
+    "new_requests": [
+      7,
+      8
+    ],
+    "completions": [
+      [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": "answer"
+          }
+        },
+        {
+          "id": 2,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 3,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 4,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 5,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 6,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 7,
+          "event": "done",
+          "data": {
+            "reason": "length",
+            "generated": 6,
+            "text": "answer answer answer answer answer answer",
+            "text_tail": ""
+          }
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": "answer"
+          }
+        },
+        {
+          "id": 2,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 3,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 4,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 5,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 6,
+          "event": "token",
+          "data": {
+            "token_id": 2,
+            "text": " answer"
+          }
+        },
+        {
+          "id": 7,
+          "event": "done",
+          "data": {
+            "reason": "length",
+            "generated": 6,
+            "text": "answer answer answer answer answer answer",
+            "text_tail": ""
+          }
+        }
+      ]
+    ]
+  }
+}

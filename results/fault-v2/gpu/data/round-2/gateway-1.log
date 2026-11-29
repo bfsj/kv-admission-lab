@@ -1,0 +1,35 @@
+Process SpawnProcess-2:
+Traceback (most recent call last):
+  File "/data/optics/JD/SN/fault-v2-final-fu3LGhkB/nano_worker.py", line 53, in worker
+    message = conn.recv()
+              ^^^^^^^^^^^
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/data/optics/JD/SN/fault-v2-final-fu3LGhkB/nano_worker.py", line 65, in worker
+    conn.send(("error", traceback.format_exc()))
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+/home/optics/miniforge3/envs/JD_Pro/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

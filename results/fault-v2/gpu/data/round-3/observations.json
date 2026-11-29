@@ -1,0 +1,644 @@
+{
+  "before": {
+    "pid": 1587529,
+    "workers": [
+      1587637,
+      1587638
+    ],
+    "cards": [
+      {
+        "device": 0,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "torch": "2.11.0+cu128",
+        "dtype": "torch.bfloat16",
+        "kv_bytes": 150994944
+      },
+      {
+        "device": 1,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "torch": "2.11.0+cu128",
+        "dtype": "torch.bfloat16",
+        "kv_bytes": 150994944
+      }
+    ],
+    "port": 45519,
+    "long_input": 780
+  },
+  "after": {
+    "pid": 1588189,
+    "workers": [
+      1588305,
+      1588306
+    ],
+    "cards": [
+      {
+        "device": 0,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "torch": "2.11.0+cu128",
+        "dtype": "torch.bfloat16",
+        "kv_bytes": 150994944
+      },
+      {
+        "device": 1,
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "torch": "2.11.0+cu128",
+        "dtype": "torch.bfloat16",
+        "kv_bytes": 150994944
+      }
+    ],
+    "port": 45519,
+    "long_input": 780
+  },
+  "first_boot_ms": 17517.467393074185,
+  "restart_ms": 17214.477095985785,
+  "injection_unix": {
+    "worker_kill": 1795960029.399122,
+    "worker_error_received": 1795960029.4962687,
+    "cancel_inflight": 1795960031.122095,
+    "gateway_kill": 1795960031.4053938,
+    "restarted_healthy": 1795960048.7354512
+  },
+  "failed_stream_terminal_ms": 97.1442679874599,
+  "checkpoints": [
+    {
+      "label": "one_failed",
+      "unix": 1795960029.7659883,
+      "active": 0,
+      "cancelled": 0,
+      "completed": 1,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": false,
+          "failure": "EOFError",
+          "completed": 0,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 1,
+          "pinned": 0,
+          "free": 4
+        }
+      ]
+    },
+    {
+      "label": "pool_full_waiter",
+      "unix": 1795960031.1220808,
+      "active": 2,
+      "cancelled": 0,
+      "completed": 2,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": false,
+          "failure": "EOFError",
+          "completed": 0,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 1,
+          "running": 1,
+          "healthy": true,
+          "failure": null,
+          "completed": 2,
+          "pinned": 4,
+          "free": 0
+        }
+      ]
+    },
+    {
+      "label": "pool_reclaimed",
+      "unix": 1795960031.2965786,
+      "active": 0,
+      "cancelled": 1,
+      "completed": 3,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": false,
+          "failure": "EOFError",
+          "completed": 0,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 3,
+          "pinned": 0,
+          "free": 4
+        }
+      ]
+    },
+    {
+      "label": "restart_routes",
+      "unix": 1795960049.760207,
+      "active": 0,
+      "cancelled": 0,
+      "completed": 2,
+      "healthy": true,
+      "replicas": [
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 1,
+          "pinned": 0,
+          "free": 4
+        },
+        {
+          "waiting": 0,
+          "running": 0,
+          "healthy": true,
+          "failure": null,
+          "completed": 1,
+          "pinned": 0,
+          "free": 4
+        }
+      ]
+    }
+  ],
+  "worker_fault": {
+    "killed": 1,
+    "peer": 2,
+    "followup": 3,
+    "impacted": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 323,
+          "text": " and"
+        }
+      },
+      {
+        "id": 3,
+        "event": "error",
+        "data": {
+          "message": "worker unavailable"
+        }
+      }
+    ],
+    "healthy": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 323,
+          "text": " and"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 330,
+          "text": " \""
+        }
+      },
+      {
+        "id": 4,
+        "event": "token",
+        "data": {
+          "token_id": 14615,
+          "text": "world"
+        }
+      },
+      {
+        "id": 5,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 6,
+        "event": "token",
+        "data": {
+          "token_id": 525,
+          "text": " are"
+        }
+      },
+      {
+        "id": 7,
+        "event": "token",
+        "data": {
+          "token_id": 279,
+          "text": " the"
+        }
+      },
+      {
+        "id": 8,
+        "event": "token",
+        "data": {
+          "token_id": 1378,
+          "text": " two"
+        }
+      },
+      {
+        "id": 9,
+        "event": "token",
+        "data": {
+          "token_id": 4244,
+          "text": " words"
+        }
+      },
+      {
+        "id": 10,
+        "event": "token",
+        "data": {
+          "token_id": 304,
+          "text": " in"
+        }
+      },
+      {
+        "id": 11,
+        "event": "token",
+        "data": {
+          "token_id": 279,
+          "text": " the"
+        }
+      },
+      {
+        "id": 12,
+        "event": "token",
+        "data": {
+          "token_id": 11652,
+          "text": " sentence"
+        }
+      },
+      {
+        "id": 13,
+        "event": "done",
+        "data": {
+          "reason": "length",
+          "generated": 12,
+          "text": "\" and \"world\" are the two words in the sentence",
+          "text_tail": ""
+        }
+      }
+    ],
+    "follow": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 323,
+          "text": " and"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 330,
+          "text": " \""
+        }
+      },
+      {
+        "id": 4,
+        "event": "token",
+        "data": {
+          "token_id": 14615,
+          "text": "world"
+        }
+      },
+      {
+        "id": 5,
+        "event": "done",
+        "data": {
+          "reason": "length",
+          "generated": 4,
+          "text": "\" and \"world",
+          "text_tail": ""
+        }
+      }
+    ]
+  },
+  "page_pressure": {
+    "held": 4,
+    "waiting": 5,
+    "holder_journal": {
+      "request_id": 4,
+      "status": "cancelled",
+      "last_event": 2,
+      "events": [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 23811,
+            "text": " hello"
+          }
+        },
+        {
+          "id": 2,
+          "event": "cancelled",
+          "data": {
+            "message": "stream closed"
+          }
+        }
+      ]
+    },
+    "waiter": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 323,
+          "text": " and"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 330,
+          "text": " \""
+        }
+      },
+      {
+        "id": 4,
+        "event": "token",
+        "data": {
+          "token_id": 14615,
+          "text": "world"
+        }
+      },
+      {
+        "id": 5,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 6,
+        "event": "done",
+        "data": {
+          "reason": "length",
+          "generated": 5,
+          "text": "\" and \"world\"",
+          "text_tail": ""
+        }
+      }
+    ],
+    "oversized": 400
+  },
+  "gateway_restart": {
+    "request": 6,
+    "received": [
+      {
+        "id": 1,
+        "event": "token",
+        "data": {
+          "token_id": 1,
+          "text": "\""
+        }
+      },
+      {
+        "id": 2,
+        "event": "token",
+        "data": {
+          "token_id": 323,
+          "text": " and"
+        }
+      },
+      {
+        "id": 3,
+        "event": "token",
+        "data": {
+          "token_id": 330,
+          "text": " \""
+        }
+      }
+    ],
+    "full": {
+      "request_id": 6,
+      "status": "error",
+      "last_event": 4,
+      "events": [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 1,
+            "text": "\""
+          }
+        },
+        {
+          "id": 2,
+          "event": "token",
+          "data": {
+            "token_id": 323,
+            "text": " and"
+          }
+        },
+        {
+          "id": 3,
+          "event": "token",
+          "data": {
+            "token_id": 330,
+            "text": " \""
+          }
+        },
+        {
+          "id": 4,
+          "event": "error",
+          "data": {
+            "message": "gateway restarted"
+          }
+        }
+      ]
+    },
+    "after_cursor": {
+      "request_id": 6,
+      "status": "error",
+      "last_event": 4,
+      "events": [
+        {
+          "id": 4,
+          "event": "error",
+          "data": {
+            "message": "gateway restarted"
+          }
+        }
+      ]
+    },
+    "new_requests": [
+      7,
+      8
+    ],
+    "completions": [
+      [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 1,
+            "text": "\""
+          }
+        },
+        {
+          "id": 2,
+          "event": "token",
+          "data": {
+            "token_id": 323,
+            "text": " and"
+          }
+        },
+        {
+          "id": 3,
+          "event": "token",
+          "data": {
+            "token_id": 330,
+            "text": " \""
+          }
+        },
+        {
+          "id": 4,
+          "event": "token",
+          "data": {
+            "token_id": 14615,
+            "text": "world"
+          }
+        },
+        {
+          "id": 5,
+          "event": "token",
+          "data": {
+            "token_id": 1,
+            "text": "\""
+          }
+        },
+        {
+          "id": 6,
+          "event": "token",
+          "data": {
+            "token_id": 525,
+            "text": " are"
+          }
+        },
+        {
+          "id": 7,
+          "event": "done",
+          "data": {
+            "reason": "length",
+            "generated": 6,
+            "text": "\" and \"world\" are",
+            "text_tail": ""
+          }
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "event": "token",
+          "data": {
+            "token_id": 1,
+            "text": "\""
+          }
+        },
+        {
+          "id": 2,
+          "event": "token",
+          "data": {
+            "token_id": 323,
+            "text": " and"
+          }
+        },
+        {
+          "id": 3,
+          "event": "token",
+          "data": {
+            "token_id": 330,
+            "text": " \""
+          }
+        },
+        {
+          "id": 4,
+          "event": "token",
+          "data": {
+            "token_id": 14615,
+            "text": "world"
+          }
+        },
+        {
+          "id": 5,
+          "event": "token",
+          "data": {
+            "token_id": 1,
+            "text": "\""
+          }
+        },
+        {
+          "id": 6,
+          "event": "token",
+          "data": {
+            "token_id": 525,
+            "text": " are"
+          }
+        },
+        {
+          "id": 7,
+          "event": "done",
+          "data": {
+            "reason": "length",
+            "generated": 6,
+            "text": "\" and \"world\" are",
+            "text_tail": ""
+          }
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "model": null,
+  "rounds": [
+    {
+      "trial": 1,
+      "records": 8,
+      "states": {
+        "error": 2,
+        "done": 5,
+        "cancelled": 1
+      },
+      "confirmed": 3,
+      "replayed_after_cursor": 1,
+      "worker_error_ms": 3.8997791707515717,
+      "restart_ms": 6105.48092587851,
+      "full_recovery_ms": 6172.619819641113,
+      "pages_released": [
+        4,
+        4
+      ],
+      "pool_waiters": 1,
+      "new_requests": [
+        7,
+        8
+      ],
+      "window": [
+        1795959509.034123,
+        1795959516.6076317
+      ],
+      "workers_before": [
+        1580481,
+        1580482
+      ],
+      "workers_after": [
+        1580743,
+        1580744
+      ]
+    },
+    {
+      "trial": 2,
+      "records": 8,
+      "states": {
+        "error": 2,
+        "done": 5,
+        "cancelled": 1
+      },
+      "confirmed": 3,
+      "replayed_after_cursor": 1,
+      "worker_error_ms": 2.680527977645397,
+      "restart_ms": 6277.0218648947775,
+      "full_recovery_ms": 6341.5772914886475,
+      "pages_released": [
+        4,
+        4
+      ],
+      "pool_waiters": 1,
+      "new_requests": [
+        7,
+        8
+      ],
+      "window": [
+        1795959523.8424785,
+        1795959531.68918
+      ],
+      "workers_before": [
+        1580973,
+        1580974
+      ],
+      "workers_after": [
+        1581121,
+        1581122
+      ]
+    },
+    {
+      "trial": 3,
+      "records": 8,
+      "states": {
+        "error": 2,
+        "done": 5,
+        "cancelled": 1
+      },
+      "confirmed": 3,
+      "replayed_after_cursor": 1,
+      "worker_error_ms": 41.75325785763562,
+      "restart_ms": 5470.027958974242,
+      "full_recovery_ms": 5534.8265171051025,
+      "pages_released": [
+        4,
+        4
+      ],
+      "pool_waiters": 1,
+      "new_requests": [
+        7,
+        8
+      ],
+      "window": [
+        1795959539.3274176,
+        1795959546.322165
+      ],
+      "workers_before": [
+        1581456,
+        1581457
+      ],
+      "workers_after": [
+        1581704,
+        1581705
+      ]
+    }
+  ]
+}

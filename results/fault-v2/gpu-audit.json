@@ -1,0 +1,122 @@
+{
+  "model": "/data/optics/JD/SN/models/Qwen3-4B",
+  "rounds": [
+    {
+      "trial": 1,
+      "records": 8,
+      "states": {
+        "error": 2,
+        "done": 5,
+        "cancelled": 1
+      },
+      "confirmed": 3,
+      "replayed_after_cursor": 1,
+      "worker_error_ms": 90.79972188919783,
+      "restart_ms": 16567.208368098363,
+      "full_recovery_ms": 16683.908462524414,
+      "pages_released": [
+        4,
+        4
+      ],
+      "pool_waiters": 1,
+      "new_requests": [
+        7,
+        8
+      ],
+      "window": [
+        1795959946.062105,
+        1795959965.5225034
+      ],
+      "workers_before": [
+        1584969,
+        1584971
+      ],
+      "workers_after": [
+        1585797,
+        1585798
+      ],
+      "samples_in_window": 17
+    },
+    {
+      "trial": 2,
+      "records": 8,
+      "states": {
+        "error": 2,
+        "done": 5,
+        "cancelled": 1
+      },
+      "confirmed": 3,
+      "replayed_after_cursor": 1,
+      "worker_error_ms": 89.34390801005065,
+      "restart_ms": 16924.37847214751,
+      "full_recovery_ms": 17039.586305618286,
+      "pages_released": [
+        4,
+        4
+      ],
+      "pool_waiters": 1,
+      "new_requests": [
+        7,
+        8
+      ],
+      "window": [
+        1795959986.8710625,
+        1795960006.7816076
+      ],
+      "workers_before": [
+        1586201,
+        1586202
+      ],
+      "workers_after": [
+        1586701,
+        1586702
+      ],
+      "samples_in_window": 17
+    },
+    {
+      "trial": 3,
+      "records": 8,
+      "states": {
+        "error": 2,
+        "done": 5,
+        "cancelled": 1
+      },
+      "confirmed": 3,
+      "replayed_after_cursor": 1,
+      "worker_error_ms": 97.1442679874599,
+      "restart_ms": 17214.477095985785,
+      "full_recovery_ms": 17330.057382583618,
+      "pages_released": [
+        4,
+        4
+      ],
+      "pool_waiters": 1,
+      "new_requests": [
+        7,
+        8
+      ],
+      "window": [
+        1795960029.399122,
+        1795960049.760207
+      ],
+      "workers_before": [
+        1587637,
+        1587638
+      ],
+      "workers_after": [
+        1588305,
+        1588306
+      ],
+      "samples_in_window": 18
+    }
+  ],
+  "monitor": {
+    "samples": 127,
+    "baseline": 15,
+    "devices": {
+      "0": "GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020",
+      "1": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4"
+    },
+    "max_interval_s": 1.2180087566375732
+  }
+}

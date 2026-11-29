@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-s",
+    "-B",
+    "../http_run.py"
+  ],
+  "device": 1,
+  "cwd": "/data/optics/JD/SN/stream-load-3KCdiso6/run01",
+  "start": 1795958072.08583,
+  "ok": true,
+  "uuid": "GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "process_group": 1568059,
+  "exit": 0,
+  "end": 1795958144.7843559
+}

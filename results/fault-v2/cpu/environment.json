@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "fault_probe.py",
+    "--rounds",
+    "3",
+    "--out",
+    "cpu"
+  ],
+  "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+  "host": "quserver",
+  "unix_start": 1795959502.5108335,
+  "model": null,
+  "cuda_mask": "",
+  "rounds": 3,
+  "packages": {
+    "aiohttp": "3.13.5",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "source_sha256": {
+    "stream_api.py": "1ae3be9a96af3ae8ab6f6f6b711b5c965acf7a49b0d5472f8645cad0f3f52a2d",
+    "cache_policy.py": "278b6912736010e1186603df23acce202349d9486c54d1f5008dd37fa1555ba2",
+    "event_journal.py": "7e7ddf9877e75a11e73da43c00655b35451de26af7479c0a68502d0b6cbb5e71",
+    "fault_lab_gateway.py": "a72f4b93ad37300433bf7122c3bd405f5327c722fdade38b26b3eb257ba9223c",
+    "fault_probe.py": "e485895dca805011bc59c07f468a750deebaf65831c5d8a2e022f6a74524d4c8",
+    "replica_bench.py": "24167e891f5b1582aa82a64f1d85ef8857863c9205053a672f01a8a0aa9d780a",
+    "nano_worker.py": "2bfc9f502bd48afc881111f6a0e85b4307524f671c6faaecdc7e4138bdb9a273",
+    "chunked_prefill.py": "293f0cc609c867a69162291b5cd95ef98ab32629a16d7a6cb6a8e9e039b11baf"
+  }
+}

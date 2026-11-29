@@ -1,0 +1,24 @@
+test_public_generation_and_replay_with_both_scheduler_switches (test_fault_service.HTTPPolicyTests.test_public_generation_and_replay_with_both_scheduler_switches) ... /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Executing <Task pending name='Task-2' coro=<HTTPPolicyTests.test_public_generation_and_replay_with_both_scheduler_switches() running at /data/optics/JD/SN/fault-v2-final-fu3LGhkB/test_fault_service.py:37> cb=[_run_until_complete_cb() at /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/asyncio/base_events.py:181] created at /home/optics/miniforge3/envs/JD_Pro/lib/python3.11/asyncio/runners.py:100> took 5.695 seconds
+ok
+test_bad_request_and_cursor_are_separate (test_event_journal.EventJournalTests.test_bad_request_and_cursor_are_separate) ... ok
+test_restart_preserves_finished_stream_and_closes_open_stream_once (test_event_journal.EventJournalTests.test_restart_preserves_finished_stream_and_closes_open_stream_once) ... ok
+test_single_writer_and_terminal_event_is_idempotent (test_event_journal.EventJournalTests.test_single_writer_and_terminal_event_is_idempotent) ... ok
+test_disconnect_inflight_defers_release_and_queue_limit_recovers (test_stream.StreamTests.test_disconnect_inflight_defers_release_and_queue_limit_recovers) ... ok
+test_eos_and_validation (test_stream.StreamTests.test_eos_and_validation) ... ok
+test_independent_replica_finishes_while_first_is_blocked (test_stream.StreamTests.test_independent_replica_finishes_while_first_is_blocked) ... ok
+test_shared_page_survives_cancellation (test_stream.StreamTests.test_shared_page_survives_cancellation) ... ok
+test_sse_order_and_length (test_stream.StreamTests.test_sse_order_and_length) ... ok
+test_utf8_split_across_tokens_and_final_incomplete_byte (test_stream.StreamTests.test_utf8_split_across_tokens_and_final_incomplete_byte) ... ok
+test_worker_error_terminates_streams_and_rejects_new_work (test_stream.StreamTests.test_worker_error_terminates_streams_and_rejects_new_work) ... ok
+test_first_page_is_shared_only_when_enabled (test_cache_policy.CacheSwitchTests.test_first_page_is_shared_only_when_enabled) ... ok
+test_decode_and_partial_prefill_share_one_step (test_chunked_prefill.ChunkedPrefillTests.test_decode_and_partial_prefill_share_one_step) ... ok
+test_mixed_ipc_positions_page_tables_and_slots (test_chunked_prefill.ChunkedPrefillTests.test_mixed_ipc_positions_page_tables_and_slots) ... ok
+test_preempted_decode_can_resume_past_a_partly_cached_prompt (test_chunked_prefill.ChunkedPrefillTests.test_preempted_decode_can_resume_past_a_partly_cached_prompt) ... ok
+test_prefix_shared_only_after_page_completed (test_chunked_prefill.ChunkedPrefillTests.test_prefix_shared_only_after_page_completed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 6.508s
+
+OK

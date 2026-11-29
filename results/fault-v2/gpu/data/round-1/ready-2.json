@@ -1,0 +1,1 @@
+{"pid": 1585514, "workers": [1585797, 1585798], "cards": [{"device": 0, "gpu": "NVIDIA GeForce RTX 4090", "torch": "2.11.0+cu128", "dtype": "torch.bfloat16", "kv_bytes": 150994944}, {"device": 1, "gpu": "NVIDIA GeForce RTX 4090", "torch": "2.11.0+cu128", "dtype": "torch.bfloat16", "kv_bytes": 150994944}], "port": 43177, "long_input": 780}
