@@ -1,0 +1,1825 @@
+{
+  "trace_sha256": "ef8ebc588a8bdb9e292c611fa1d9be8d4ee8f13180452345aba8ce2986085f63",
+  "requests": 128,
+  "cases": 64,
+  "same_trace_observations": 8192,
+  "arm_profiles": {
+    "128-original-private": {
+      "ttft_p95_ms": {
+        "median": 21828.75404892386,
+        "min": 21720.118485753323,
+        "max": 22454.48857582071
+      },
+      "ttft_p99_ms": {
+        "median": 22926.12817864089,
+        "min": 22805.79589858341,
+        "max": 23571.909052707877
+      },
+      "hot_ttft_p95_ms": {
+        "median": 21087.32301696566,
+        "min": 20986.12420879201,
+        "max": 21723.108164862628
+      },
+      "cold_ttft_p95_ms": {
+        "median": 22926.12817864089,
+        "min": 22805.79589858341,
+        "max": 23571.909052707877
+      },
+      "request_tpot_p50_ms": {
+        "median": 59.396408982071755,
+        "min": 59.06822346453252,
+        "max": 61.084571780616436
+      },
+      "request_tpot_p95_ms": {
+        "median": 96.39154427515513,
+        "min": 94.69385701231658,
+        "max": 98.35818829014897
+      },
+      "itl_p95_ms": {
+        "median": 231.88995942473412,
+        "min": 229.2249051388353,
+        "max": 235.84794905036688
+      },
+      "output_tokens_s": {
+        "median": 94.14222316565721,
+        "min": 91.95035422864677,
+        "max": 94.62248136405101
+      },
+      "requests_s": {
+        "median": 4.592303569056449,
+        "min": 4.485383133104721,
+        "max": 4.615730798246391
+      },
+      "first_hit_requests": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "first_hit_pages": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "preemptions": {
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      },
+      "preempted_request_fraction": {
+        "median": 0.03125,
+        "min": 0.03125,
+        "max": 0.03125
+      },
+      "exact_sequences": {
+        "median": 99.0,
+        "min": 99,
+        "max": 99
+      }
+    },
+    "128-original-shared": {
+      "ttft_p95_ms": {
+        "median": 15218.797163145306,
+        "min": 14872.546581706652,
+        "max": 15725.759839794287
+      },
+      "ttft_p99_ms": {
+        "median": 16067.73048515121,
+        "min": 15710.112839626769,
+        "max": 16584.32749674345
+      },
+      "hot_ttft_p95_ms": {
+        "median": 14643.650571362943,
+        "min": 14329.563836929285,
+        "max": 15131.926082902484
+      },
+      "cold_ttft_p95_ms": {
+        "median": 15946.409478705997,
+        "min": 15590.048332621032,
+        "max": 16460.310028788324
+      },
+      "request_tpot_p50_ms": {
+        "median": 53.16499534156934,
+        "min": 51.93448144513146,
+        "max": 54.53319892401369
+      },
+      "request_tpot_p95_ms": {
+        "median": 86.10289501181494,
+        "min": 83.14410843221205,
+        "max": 89.38107267022133
+      },
+      "itl_p95_ms": {
+        "median": 167.59321314748377,
+        "min": 165.4558451846242,
+        "max": 173.09244419448078
+      },
+      "output_tokens_s": {
+        "median": 125.61230807511305,
+        "min": 122.42239647627844,
+        "max": 128.04654610105712
+      },
+      "requests_s": {
+        "median": 6.127429662200637,
+        "min": 5.971824218355046,
+        "max": 6.246172980539371
+      },
+      "first_hit_requests": {
+        "median": 71.0,
+        "min": 71,
+        "max": 71
+      },
+      "first_hit_pages": {
+        "median": 71.0,
+        "min": 71,
+        "max": 71
+      },
+      "preemptions": {
+        "median": 2.0,
+        "min": 2,
+        "max": 2
+      },
+      "preempted_request_fraction": {
+        "median": 0.015625,
+        "min": 0.015625,
+        "max": 0.015625
+      },
+      "exact_sequences": {
+        "median": 100.0,
+        "min": 100,
+        "max": 100
+      }
+    },
+    "128-mixed-private": {
+      "ttft_p95_ms": {
+        "median": 13089.372167493113,
+        "min": 12970.361702971988,
+        "max": 13419.373514958554
+      },
+      "ttft_p99_ms": {
+        "median": 14011.723450773085,
+        "min": 13867.663325664276,
+        "max": 14341.057015738139
+      },
+      "hot_ttft_p95_ms": {
+        "median": 12883.527787880868,
+        "min": 12772.44455496677,
+        "max": 13221.442764987134
+      },
+      "cold_ttft_p95_ms": {
+        "median": 14011.723450773085,
+        "min": 13867.663325664276,
+        "max": 14341.057015738139
+      },
+      "request_tpot_p50_ms": {
+        "median": 32.70287386305621,
+        "min": 32.406748523754246,
+        "max": 33.41888966579684
+      },
+      "request_tpot_p95_ms": {
+        "median": 34.32402930532892,
+        "min": 34.18852365575731,
+        "max": 35.6806541260864
+      },
+      "itl_p95_ms": {
+        "median": 34.58630957175046,
+        "min": 34.397700102999806,
+        "max": 35.290241008624434
+      },
+      "output_tokens_s": {
+        "median": 138.83428843702535,
+        "min": 136.40362908411169,
+        "max": 140.1444855192721
+      },
+      "requests_s": {
+        "median": 6.772404314001236,
+        "min": 6.6538355650786185,
+        "max": 6.836316366793762
+      },
+      "first_hit_requests": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "first_hit_pages": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "preemptions": {
+        "median": 3.0,
+        "min": 3,
+        "max": 3
+      },
+      "preempted_request_fraction": {
+        "median": 0.0234375,
+        "min": 0.0234375,
+        "max": 0.0234375
+      },
+      "exact_sequences": {
+        "median": 95.0,
+        "min": 95,
+        "max": 95
+      }
+    },
+    "128-mixed-shared": {
+      "ttft_p95_ms": {
+        "median": 8645.210451601693,
+        "min": 8549.360756684715,
+        "max": 8963.891009722525
+      },
+      "ttft_p99_ms": {
+        "median": 9314.073471740508,
+        "min": 9208.217779795328,
+        "max": 9659.177862728635
+      },
+      "hot_ttft_p95_ms": {
+        "median": 8495.361804975093,
+        "min": 8396.93961584837,
+        "max": 8796.42438994617
+      },
+      "cold_ttft_p95_ms": {
+        "median": 9132.900355771804,
+        "min": 9028.579955842966,
+        "max": 9470.550971726576
+      },
+      "request_tpot_p50_ms": {
+        "median": 32.130534410570654,
+        "min": 31.8401603422978,
+        "max": 33.129199427804345
+      },
+      "request_tpot_p95_ms": {
+        "median": 34.17473946077128,
+        "min": 33.837655714402594,
+        "max": 34.75644268716375
+      },
+      "itl_p95_ms": {
+        "median": 34.53052707482129,
+        "min": 34.1571809258312,
+        "max": 35.23707389831543
+      },
+      "output_tokens_s": {
+        "median": 187.1654768936708,
+        "min": 182.0159525548465,
+        "max": 188.05578242075288
+      },
+      "requests_s": {
+        "median": 9.130023263105892,
+        "min": 8.878826953894952,
+        "max": 9.173452801012335
+      },
+      "first_hit_requests": {
+        "median": 72.0,
+        "min": 72,
+        "max": 72
+      },
+      "first_hit_pages": {
+        "median": 72.0,
+        "min": 72,
+        "max": 72
+      },
+      "preemptions": {
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      },
+      "preempted_request_fraction": {
+        "median": 0.03125,
+        "min": 0.03125,
+        "max": 0.03125
+      },
+      "exact_sequences": {
+        "median": 102.0,
+        "min": 102,
+        "max": 102
+      }
+    },
+    "512-original-private": {
+      "ttft_p95_ms": {
+        "median": 12041.542073634142,
+        "min": 11908.791415548572,
+        "max": 12411.012212668234
+      },
+      "ttft_p99_ms": {
+        "median": 12779.39504412158,
+        "min": 12643.734647581974,
+        "max": 13182.55427169303
+      },
+      "hot_ttft_p95_ms": {
+        "median": 11477.855784831465,
+        "min": 11352.426359792136,
+        "max": 11808.365083894589
+      },
+      "cold_ttft_p95_ms": {
+        "median": 12779.39504412158,
+        "min": 12643.734647581974,
+        "max": 13182.55427169303
+      },
+      "request_tpot_p50_ms": {
+        "median": 38.90687701394447,
+        "min": 38.617774035309914,
+        "max": 39.95218081097421
+      },
+      "request_tpot_p95_ms": {
+        "median": 52.02449784458925,
+        "min": 50.77506834641099,
+        "max": 53.52024299403032
+      },
+      "itl_p95_ms": {
+        "median": 95.36344150546938,
+        "min": 94.78438110090792,
+        "max": 97.7137740701437
+      },
+      "output_tokens_s": {
+        "median": 148.28921709160272,
+        "min": 144.4262306127677,
+        "max": 149.66374168016273
+      },
+      "requests_s": {
+        "median": 7.23362034593184,
+        "min": 7.045181981110621,
+        "max": 7.300670325861597
+      },
+      "first_hit_requests": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "first_hit_pages": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "preemptions": {
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      },
+      "preempted_request_fraction": {
+        "median": 0.03125,
+        "min": 0.03125,
+        "max": 0.03125
+      },
+      "exact_sequences": {
+        "median": 94.0,
+        "min": 94,
+        "max": 94
+      }
+    },
+    "512-original-shared": {
+      "ttft_p95_ms": {
+        "median": 9014.299885059396,
+        "min": 8772.070661808053,
+        "max": 9318.193530819068
+      },
+      "ttft_p99_ms": {
+        "median": 9639.504748086134,
+        "min": 9377.621669710303,
+        "max": 9917.146385802576
+      },
+      "hot_ttft_p95_ms": {
+        "median": 8569.822623873026,
+        "min": 8358.359404968925,
+        "max": 8874.754089991458
+      },
+      "cold_ttft_p95_ms": {
+        "median": 9517.555179113211,
+        "min": 9258.265240738789,
+        "max": 9799.574067738527
+      },
+      "request_tpot_p50_ms": {
+        "median": 38.543490659192145,
+        "min": 37.849891721162436,
+        "max": 39.118696402173065
+      },
+      "request_tpot_p95_ms": {
+        "median": 48.57324234772377,
+        "min": 46.77970188536814,
+        "max": 51.357029005885124
+      },
+      "itl_p95_ms": {
+        "median": 65.11760503053665,
+        "min": 63.78720188513398,
+        "max": 76.52817503549159
+      },
+      "output_tokens_s": {
+        "median": 181.5589301826244,
+        "min": 178.69265196384032,
+        "max": 185.17695296542124
+      },
+      "requests_s": {
+        "median": 8.856533179640216,
+        "min": 8.716714729943432,
+        "max": 9.033022095874207
+      },
+      "first_hit_requests": {
+        "median": 71.0,
+        "min": 71,
+        "max": 71
+      },
+      "first_hit_pages": {
+        "median": 71.0,
+        "min": 71,
+        "max": 71
+      },
+      "preemptions": {
+        "median": 2.0,
+        "min": 2,
+        "max": 2
+      },
+      "preempted_request_fraction": {
+        "median": 0.015625,
+        "min": 0.015625,
+        "max": 0.015625
+      },
+      "exact_sequences": {
+        "median": 96.0,
+        "min": 96,
+        "max": 96
+      }
+    },
+    "512-mixed-private": {
+      "ttft_p95_ms": {
+        "median": 8818.68250031645,
+        "min": 8717.009062801177,
+        "max": 8993.343813500056
+      },
+      "ttft_p99_ms": {
+        "median": 9513.622126115175,
+        "min": 9407.782170611123,
+        "max": 9693.919462539876
+      },
+      "hot_ttft_p95_ms": {
+        "median": 8436.745970988542,
+        "min": 8326.928691835039,
+        "max": 8602.901973890968
+      },
+      "cold_ttft_p95_ms": {
+        "median": 9513.622126115175,
+        "min": 9407.782170611123,
+        "max": 9693.919462539876
+      },
+      "request_tpot_p50_ms": {
+        "median": 30.829920442741148,
+        "min": 30.471965071575884,
+        "max": 31.20061604797531
+      },
+      "request_tpot_p95_ms": {
+        "median": 32.35119573814286,
+        "min": 31.736617708312615,
+        "max": 32.82095460842053
+      },
+      "itl_p95_ms": {
+        "median": 34.355697920545936,
+        "min": 34.02184206061065,
+        "max": 34.65596400201321
+      },
+      "output_tokens_s": {
+        "median": 182.20102109073758,
+        "min": 180.02916878576318,
+        "max": 183.69229560265276
+      },
+      "requests_s": {
+        "median": 8.887854687353052,
+        "min": 8.781910672476252,
+        "max": 8.960599785495257
+      },
+      "first_hit_requests": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "first_hit_pages": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "preemptions": {
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      },
+      "preempted_request_fraction": {
+        "median": 0.03125,
+        "min": 0.03125,
+        "max": 0.03125
+      },
+      "exact_sequences": {
+        "median": 92.0,
+        "min": 92,
+        "max": 92
+      }
+    },
+    "512-mixed-shared": {
+      "ttft_p95_ms": {
+        "median": 6613.8645986017455,
+        "min": 6479.245238626996,
+        "max": 6764.276882788787
+      },
+      "ttft_p99_ms": {
+        "median": 7019.5939715874065,
+        "min": 6888.043478752175,
+        "max": 7172.359162631134
+      },
+      "hot_ttft_p95_ms": {
+        "median": 6227.111538885058,
+        "min": 6095.940283861839,
+        "max": 6367.912999949314
+      },
+      "cold_ttft_p95_ms": {
+        "median": 6985.858116570549,
+        "min": 6853.72075663569,
+        "max": 7139.809902679795
+      },
+      "request_tpot_p50_ms": {
+        "median": 30.708704158881464,
+        "min": 30.3435543843719,
+        "max": 31.16776340970804
+      },
+      "request_tpot_p95_ms": {
+        "median": 32.41786097924253,
+        "min": 31.96877470639135,
+        "max": 32.627063964239575
+      },
+      "itl_p95_ms": {
+        "median": 34.53138889744878,
+        "min": 34.05720693990588,
+        "max": 34.89654790610075
+      },
+      "output_tokens_s": {
+        "median": 220.76513586755712,
+        "min": 217.4768141703945,
+        "max": 223.2047850343919
+      },
+      "requests_s": {
+        "median": 10.769031017929615,
+        "min": 10.608625081482659,
+        "max": 10.88803829436058
+      },
+      "first_hit_requests": {
+        "median": 71.0,
+        "min": 71,
+        "max": 71
+      },
+      "first_hit_pages": {
+        "median": 71.0,
+        "min": 71,
+        "max": 71
+      },
+      "preemptions": {
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      },
+      "preempted_request_fraction": {
+        "median": 0.03125,
+        "min": 0.03125,
+        "max": 0.03125
+      },
+      "exact_sequences": {
+        "median": 95.0,
+        "min": 95,
+        "max": 95
+      }
+    }
+  },
+  "paired": {
+    "128-mixed-private": {
+      "mixed_minus_original": {
+        "p95_ms": {
+          "median": -8797.427909448745,
+          "min": -9254.829110112043,
+          "max": -8596.844787010925
+        },
+        "p99_ms": {
+          "median": -8983.544431976045,
+          "min": -9444.33557894081,
+          "max": -8738.908600993456
+        },
+        "output_tokens_s": {
+          "median": 44.86996317412648,
+          "min": 43.60025304432634,
+          "max": 47.28345094099862
+        },
+        "exact": {
+          "median": 99.0,
+          "min": 99,
+          "max": 99
+        }
+      },
+      "rounds_with_lower_p95": 8,
+      "rounds_with_lower_p99": 8,
+      "rounds_with_higher_throughput": 8
+    },
+    "128-mixed-shared": {
+      "mixed_minus_original": {
+        "p95_ms": {
+          "median": -6612.479325500317,
+          "min": -7016.685044858605,
+          "max": -6243.269220227376
+        },
+        "p99_ms": {
+          "median": -6796.079030027613,
+          "min": -7212.961362674834,
+          "max": -6426.461040973663
+        },
+        "output_tokens_s": {
+          "median": 61.49283050968857,
+          "min": 59.477967007648516,
+          "max": 64.33686296917044
+        },
+        "exact": {
+          "median": 101.0,
+          "min": 101,
+          "max": 101
+        }
+      },
+      "rounds_with_lower_p95": 8,
+      "rounds_with_lower_p99": 8,
+      "rounds_with_higher_throughput": 8
+    },
+    "512-mixed-private": {
+      "mixed_minus_original": {
+        "p95_ms": {
+          "median": -3247.687042923644,
+          "min": -3677.4369769264013,
+          "max": -2998.955155024305
+        },
+        "p99_ms": {
+          "median": -3300.449544447474,
+          "min": -3742.2346000093967,
+          "max": -3051.7698959447443
+        },
+        "output_tokens_s": {
+          "median": 34.05183998833762,
+          "min": 31.42853610771965,
+          "max": 38.54949076955546
+        },
+        "exact": {
+          "median": 107.0,
+          "min": 107,
+          "max": 107
+        }
+      },
+      "rounds_with_lower_p95": 8,
+      "rounds_with_lower_p99": 8,
+      "rounds_with_higher_throughput": 8
+    },
+    "512-mixed-shared": {
+      "mixed_minus_original": {
+        "p95_ms": {
+          "median": -2344.9729988351464,
+          "min": -2723.357657203451,
+          "max": -2101.9560422282666
+        },
+        "p99_ms": {
+          "median": -2564.9982598843053,
+          "min": -2917.940059211105,
+          "max": -2297.2063370980322
+        },
+        "output_tokens_s": {
+          "median": 38.12425215110291,
+          "min": 33.35970946161282,
+          "max": 42.83919901114095
+        },
+        "exact": {
+          "median": 105.0,
+          "min": 105,
+          "max": 105
+        }
+      },
+      "rounds_with_lower_p95": 8,
+      "rounds_with_lower_p99": 8,
+      "rounds_with_higher_throughput": 8
+    }
+  },
+  "cache_on_minus_off": {
+    "128-original-shared": {
+      "paired": {
+        "ttft_p95_ms": {
+          "median": -6666.136870833323,
+          "min": -7041.825368276075,
+          "max": -6042.289899170608
+        },
+        "ttft_p99_ms": {
+          "median": -6906.527182552965,
+          "min": -7276.2553859502095,
+          "max": -6255.316518014297
+        },
+        "output_tokens_s": {
+          "median": 31.47008490945582,
+          "min": 27.847096345414514,
+          "max": 33.56120444155238
+        },
+        "first_hit_pages": {
+          "median": 71.0,
+          "min": 71,
+          "max": 71
+        }
+      },
+      "rounds_with_lower_p95": 8
+    },
+    "128-mixed-shared": {
+      "paired": {
+        "ttft_p95_ms": {
+          "median": -4434.200947263485,
+          "min": -4546.868628330736,
+          "max": -4340.90098247139
+        },
+        "ttft_p99_ms": {
+          "median": -4666.97613208089,
+          "min": -4827.813141979277,
+          "max": -4594.4974310696125
+        },
+        "output_tokens_s": {
+          "median": 47.759170714250544,
+          "min": 45.61232347073482,
+          "max": 49.438918404874556
+        },
+        "first_hit_pages": {
+          "median": 72.0,
+          "min": 72,
+          "max": 72
+        }
+      },
+      "rounds_with_lower_p95": 8
+    },
+    "512-original-shared": {
+      "paired": {
+        "ttft_p95_ms": {
+          "median": -3075.573966023512,
+          "min": -3323.8664069212973,
+          "max": -2852.6923491153866
+        },
+        "ttft_p99_ms": {
+          "median": -3234.9522650474682,
+          "min": -3468.880482017994,
+          "max": -2980.2561569958925
+        },
+        "output_tokens_s": {
+          "median": 34.64561595860421,
+          "min": 31.44257663847594,
+          "max": 37.11041818054167
+        },
+        "first_hit_pages": {
+          "median": 71.0,
+          "min": 71,
+          "max": 71
+        }
+      },
+      "rounds_with_lower_p95": 8
+    },
+    "512-mixed-shared": {
+      "paired": {
+        "ttft_p95_ms": {
+          "median": -2219.726011971943,
+          "min": -2257.1431971155107,
+          "max": -2105.2740660961717
+        },
+        "ttft_p99_ms": {
+          "median": -2505.376192042604,
+          "min": -2547.2654418554157,
+          "max": -2398.2310069259256
+        },
+        "output_tokens_s": {
+          "median": 38.446858421538124,
+          "min": 36.15719270714692,
+          "max": 39.81312477972733
+        },
+        "first_hit_pages": {
+          "median": 71.0,
+          "min": 71,
+          "max": 71
+        }
+      },
+      "rounds_with_lower_p95": 8
+    }
+  },
+  "self_comparisons": {
+    "128-original-private": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "128-original-shared": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "128-mixed-private": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "128-mixed-shared": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "512-original-private": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "512-original-shared": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "512-mixed-private": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    },
+    "512-mixed-shared": {
+      "median": 128.0,
+      "min": 128,
+      "max": 128
+    }
+  },
+  "monitor_windows": [
+    {
+      "uuid": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+      "samples": 679,
+      "idle_samples": 15,
+      "per_case_samples": [
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 4,
+          "with_compute_pid": 4
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 3,
+          "with_compute_pid": 3
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 1,
+          "with_compute_pid": 1
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 1,
+          "with_compute_pid": 1
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 26,
+          "with_compute_pid": 26
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 19,
+          "with_compute_pid": 19
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 17,
+          "with_compute_pid": 17
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 1,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 11,
+          "with_compute_pid": 11
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 10,
+          "with_compute_pid": 10
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 17,
+          "with_compute_pid": 17
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 17,
+          "with_compute_pid": 17
+        },
+        {
+          "kind": "tickets",
+          "trial": 2,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 25,
+          "with_compute_pid": 25
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 10,
+          "with_compute_pid": 10
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 24,
+          "with_compute_pid": 24
+        },
+        {
+          "kind": "tickets",
+          "trial": 3,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 19,
+          "with_compute_pid": 19
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 18,
+          "with_compute_pid": 18
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 25,
+          "with_compute_pid": 25
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 10,
+          "with_compute_pid": 10
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 4,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        }
+      ],
+      "max_interval_s": 1.3181920051574707,
+      "busy_samples_without_visible_compute_pid": [
+        {
+          "start": 1795960695.2892501,
+          "end": 1795960695.436454,
+          "utilization_pct": 100,
+          "overlapping_cases": []
+        }
+      ]
+    },
+    {
+      "uuid": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+      "samples": 538,
+      "idle_samples": 15,
+      "per_case_samples": [
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 4,
+          "with_compute_pid": 4
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 1,
+          "with_compute_pid": 1
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 2,
+          "with_compute_pid": 2
+        },
+        {
+          "kind": "warmup",
+          "trial": 0,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 1,
+          "with_compute_pid": 1
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 10,
+          "with_compute_pid": 10
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 24,
+          "with_compute_pid": 24
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 19,
+          "with_compute_pid": 19
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 17,
+          "with_compute_pid": 17
+        },
+        {
+          "kind": "tickets",
+          "trial": 5,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 17,
+          "with_compute_pid": 17
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 19,
+          "with_compute_pid": 19
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 24,
+          "with_compute_pid": 24
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 10,
+          "with_compute_pid": 10
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 6,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 10,
+          "with_compute_pid": 10
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 25,
+          "with_compute_pid": 25
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 19,
+          "with_compute_pid": 19
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 16,
+          "with_compute_pid": 16
+        },
+        {
+          "kind": "tickets",
+          "trial": 7,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            512,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 13,
+          "with_compute_pid": 13
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            512,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 15,
+          "with_compute_pid": 15
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            128,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            128,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 17,
+          "with_compute_pid": 17
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            128,
+            false,
+            true
+          ],
+          "incoming": null,
+          "samples": 18,
+          "with_compute_pid": 18
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            128,
+            false,
+            false
+          ],
+          "incoming": null,
+          "samples": 24,
+          "with_compute_pid": 24
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            512,
+            true,
+            true
+          ],
+          "incoming": null,
+          "samples": 11,
+          "with_compute_pid": 11
+        },
+        {
+          "kind": "tickets",
+          "trial": 8,
+          "arm": [
+            512,
+            true,
+            false
+          ],
+          "incoming": null,
+          "samples": 12,
+          "with_compute_pid": 12
+        }
+      ],
+      "max_interval_s": 1.550340175628662,
+      "busy_samples_without_visible_compute_pid": []
+    }
+  ]
+}

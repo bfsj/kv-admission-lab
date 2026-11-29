@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/optics/miniforge3/envs/JD_Pro/bin/python",
+    "-Bs",
+    "repeat_tickets.py",
+    "--source",
+    "source",
+    "--original",
+    "original",
+    "--model",
+    "/data/optics/JD/SN/models/Qwen3-4B",
+    "--out",
+    "data"
+  ],
+  "device": 2,
+  "cwd": "/data/optics/JD/SN/cache-repeat8-Unj8PVCS",
+  "start": 1795961511.6127925,
+  "ok": true,
+  "uuid": "GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99",
+  "process_group": 1596961,
+  "exit": 0,
+  "end": 1795962123.8742533
+}
