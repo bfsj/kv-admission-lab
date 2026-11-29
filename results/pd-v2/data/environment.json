@@ -1,0 +1,54 @@
+{
+  "model": "/data/optics/JD/SN/models/Qwen3-4B",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "flash-attn": "2.8.3.post1",
+    "transformers": "4.57.6"
+  },
+  "mask": "GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020,GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4",
+  "pages": 8,
+  "block_size": 256,
+  "batch": 1,
+  "count": 16,
+  "pairs": 4,
+  "normal_pages": 4,
+  "audit_pages": 4,
+  "model_config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "source_hashes": {
+    "pd_worker.py": "5c22fb51f8959a798999e92792cbf437f0fc3d09940a3904c36a852ab7be73a3",
+    "pd_study.py": "a5eaa70c4b9428c0bac55a575b6c9c8a83298e53e0b1f525e34e839c314f48de",
+    "nano_worker.py": "2bfc9f502bd48afc881111f6a0e85b4307524f671c6faaecdc7e4138bdb9a273",
+    "replica_audit.py": "b32cacd6e74fff605a0568a53d699515be3f1ea1d7629eef4e03c6735cf866ac"
+  },
+  "upstream": "bb823b3e06983d71485a8e1f23715ebd87d98ef8",
+  "cards": [
+    {
+      "device": 0,
+      "name": "NVIDIA GeForce RTX 4090",
+      "dtype": "torch.bfloat16",
+      "cache_shape": [
+        2,
+        36,
+        8,
+        256,
+        8,
+        128
+      ],
+      "slot_bytes": 150994944
+    },
+    {
+      "device": 1,
+      "name": "NVIDIA GeForce RTX 4090",
+      "dtype": "torch.bfloat16",
+      "cache_shape": [
+        2,
+        36,
+        8,
+        256,
+        8,
+        128
+      ],
+      "slot_bytes": 150994944
+    }
+  ]
+}
