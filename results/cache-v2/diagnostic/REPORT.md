@@ -19,15 +19,20 @@
 
 物理 GPU 1，RTX 4090，驱动 595.99.02。沿用主实验固定版本的 nano-vLLM 与 Qwen3-4B 权重。空闲基线连续 15 个采样均为零利用率且无计算进程，全部 33 个采样中未见目标卡组外计算进程，最大采样间隔 1.151 秒。该诊断收集 logits 与页内容，不用于比较延迟。[监控命令与设备标识](monitor-result.json) · [设备采样](gpu.jsonl) · [文件 SHA-256](remote-sha256.txt) · [主实验源文件与环境](../reproduction.json)
 
-实际目录为 `/data/optics/JD/SN/cache-v2-identity-YvTzmmAF`。在 Qulab 的 JD_Pro 环境、空闲设备和空目录下，以下命令复用主实验数据与实现；在其他机器运行时按本机路径和已获分配的设备修改参数。
+实测目录为 `/data/optics/JD/SN/cache-v2-identity-YvTzmmAF`，[监控记录](monitor-result.json)保留当时的完整命令。本诊断的 `probe.py` 导入与实测同时封存的平铺源码。复跑时从当前仓库根目录开始，将[实测源码包](../measured-sources.zip)解压到新目录，准备本地 Qwen3-4B 权重及固定版本 nano-vLLM。归档核验程序按物理设备编号 1 检查该诊断，以下命令需在这张卡已分配且空闲时执行。
 
 ```sh
-export STUDY=/data/optics/JD/SN/cache-v2-final-Vo1tAFZh
-export MODEL=/data/optics/JD/SN/models/Qwen3-4B
-export PYTHONPATH="$STUDY:/data/optics/JD/SN/kv-serving-NhlsnZ/.api-deps:/data/optics/JD/SN/nano-vllm"
+KV_REPO="$PWD"
+RUN="$(mktemp -d)"
+export MODEL=/path/to/Qwen3-4B
+export NANO_REPO=/path/to/pinned/nano-vllm
+python -m zipfile -e "$KV_REPO/results/cache-v2/measured-sources.zip" "$RUN/source"
+export PYTHONPATH="$RUN/source:$NANO_REPO${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
-python -B -s "$STUDY/gpu_watch.py" --device 1 -- python -B -s /path/to/probe.py --model "$MODEL" --dataset "$STUDY/data" --output records.jsonl
-python -B -s /path/to/check.py . --source-data "$STUDY/data"
+cd "$RUN"
+python -Bs source/gpu_watch.py --device 1 -- python -Bs "$KV_REPO/results/cache-v2/diagnostic/probe.py" \
+  --model "$MODEL" --dataset "$KV_REPO/results/cache-v2/data" --output records.jsonl
+python -B "$KV_REPO/results/cache-v2/diagnostic/check.py" . --source-data "$KV_REPO/results/cache-v2/data"
 ```
 
-以上离线命令已在 Qulab 对主实验原始首轮逐条核对；在仓库根目录使用 `python -B results/cache-v2/diagnostic/check.py results/cache-v2/diagnostic` 也可复核本诊断的原始记录。[诊断入口](probe.py) · [独立核验](check.py)
+原测量窗口已在 Qulab 对主实验首轮逐条核对。在当前仓库根目录运行 `python -B results/cache-v2/diagnostic/check.py results/cache-v2/diagnostic --source-data results/cache-v2/data` 可离线完成相同的原始记录对账。[诊断入口](probe.py) · [独立核验](check.py)
