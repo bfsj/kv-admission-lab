@@ -1,6 +1,6 @@
 # 把在途输出与分块输入放进同一个 GPU 步
 
-Qwen3-4B 在一张 RTX 4090 上处理同一批 96 条中文工单。每步总共能算 128 个 token。原调度选中等待中的输入后，该步专门算输入；实验调度先让已经开始回答的请求各生成一步，用余量读新输入。同一条长输入可以跨多个 GPU 步，其间继续向已有请求发出 token。这个安排能改善过载时的等待，同时改变同批计算形状。以下分别衡量等待和输出一致性。[实现及启用方法](../../mixed-prefill.md)
+Qwen3-4B 在一张 RTX 4090 上处理同一批 96 条中文工单。每步总共能算 128 个 token。原调度选中等待中的输入后，该步专门算输入；实验调度先让已经开始回答的请求各生成一步，用余量读新输入。同一条长输入可以跨多个 GPU 步，其间继续向已有请求发出 token。这个安排能改善过载时的等待，同时改变同批计算形状。以下分别衡量等待和输出一致性。[实现及启用方法](../../docs/mixed-prefill.md)
 
 ## 过载时四种组合的结果
 
@@ -21,7 +21,7 @@ Qwen3-4B 在一张 RTX 4090 上处理同一批 96 条中文工单。每步总共
 
 ## 贪心输出能否逐条复现
 
-**自由生成。** 给每条工单建立独立参考，每生成一个 token 都从头重算其完整真实上下文。按完整输出序列逐条比较，每轮、两种准入下均得到下表结果。一个位置改变后，后续生成已经看到不同的历史，所以后面分叉的个数不能直接当作调度错误数。[独立参考与前五候选分数](data/reference.jsonl) · [独立审计程序](../../check_mixed_study.py)
+**自由生成。** 给每条工单建立独立参考，每生成一个 token 都从头重算其完整真实上下文。按完整输出序列逐条比较，每轮、两种准入下均得到下表结果。一个位置改变后，后续生成已经看到不同的历史，所以后面分叉的个数不能直接当作调度错误数。[独立参考与前五候选分数](data/reference.jsonl) · [独立审计程序](../../checks/check_mixed_study.py)
 
 | 比较对象 | 完整序列一致 |
 |---|---:|
@@ -29,7 +29,7 @@ Qwen3-4B 在一张 RTX 4090 上处理同一批 96 条中文工单。每步总共
 | 混合调度与逐步完整重算 | 78/96 |
 | 混合调度与同轮原调度 | 79/96 |
 
-**固定历史。** 另用五条构造输入，先写入一个 256-token 完整前缀页，再让两条请求持续输出，插入一条 646-token 可复用前缀的请求和一条 310-token 的冷请求。每个可输出位置比较两方分数后，强制送入同一参考 token，再检查下一步。完整重算使用独立预留的页，避免覆盖参与调度的数据。四种配置均在首次接纳热请求时命中 256 个 token。[诊断入口](../../mixed_logits_audit.py) · [每步选批、缓存位置与分数](logits-window/logits.jsonl)
+**固定历史。** 另用五条构造输入，先写入一个 256-token 完整前缀页，再让两条请求持续输出，插入一条 646-token 可复用前缀的请求和一条 310-token 的冷请求。每个可输出位置比较两方分数后，强制送入同一参考 token，再检查下一步。完整重算使用独立预留的页，避免覆盖参与调度的数据。四种配置均在首次接纳热请求时命中 256 个 token。[诊断入口](../../experiments/mixed_logits_audit.py) · [每步选批、缓存位置与分数](logits-window/logits.jsonl)
 
 每个配置比较 41 个输出位置。两种准入的原调度均为 41/41；两种准入的混合调度均为 40/41，其中 16 个位置发生在实际混合批。唯一分叉均发生在请求 1 的第 5 个输出，参考选 token 220、混合路径选 11995，两者在参考侧并列最高，分数都是 19.125。这次可以把分叉定位到同一历史的一次并列选择。96 条自由生成工单中的所有分叉仍缺逐例归因。**建议保持显式启用**，特别是调用方依赖逐 token 完全重现时。[诊断汇总](logits-window/summary.json)
 
@@ -40,12 +40,13 @@ Qulab 正式目录为 `/data/optics/JD/SN/mixed-engine-WsTGR94y`，模型为 `/d
 在仓库根目录可用标准库复算结果。Qulab 的上游兼容、调度和流式服务相关回归共 32 项通过。[回归记录](regression.log) · [17 项服务器文件校验和](remote-sha256.txt)
 
 ```sh
-python -B check_mixed_study.py results/mixed-4b-20261129/data
+python -B -m checks.check_mixed_study results/mixed-4b-20261129/data
 python -B results/mixed-4b-20261129/verify_logits.py
 ```
 
-真实 GPU 复跑使用[环境与启动步骤](../../mixed-prefill.md)。固定历史诊断需另建一个空目录，在同一软件环境执行下列命令，`KV_REPO` 和 `MODEL` 分别为仓库和权重绝对路径。
+真实 GPU 复跑使用[环境与启动步骤](../../docs/mixed-prefill.md)。固定历史诊断需另建一个空目录，在同一软件环境执行下列命令，`KV_REPO` 和 `MODEL` 分别为仓库和权重绝对路径。
 
 ```sh
-python -B "$KV_REPO/gpu_watch.py" --device 0 -- python -B "$KV_REPO/mixed_logits_audit.py" --model "$MODEL" --out logits.jsonl
+export PYTHONPATH="$KV_REPO${PYTHONPATH:+:$PYTHONPATH}"
+python -B -m experiments.gpu_watch --device 0 -- python -B -m experiments.mixed_logits_audit --model "$MODEL" --out logits.jsonl
 ```

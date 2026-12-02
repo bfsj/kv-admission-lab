@@ -70,17 +70,17 @@ Qulab 物理 GPU 2 UUID 为 `GPU-f9c9454d-bdce-8faf-9c99-fe5c87f58e99`，驱动 
 mkdir paired && cd paired
 export PYTHONPATH="$KV_REPO:$NANO_REPO${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
-python -B "$KV_REPO/gpu_watch.py" --device 2 -- python -B "$KV_REPO/nine_streams.py" \
+python -B -m experiments.gpu_watch --device 2 -- python -B -m experiments.nine_streams \
   --model "$MODEL" --policies stock128 mixed128 --output data
-python -B "$KV_REPO/nine_streams_summary.py" data/cases.jsonl --output summary.json
+python -B -m checks.nine_streams_summary data/cases.jsonl --output summary.json
 ```
 
 复跑原生参考用另一个空目录，把策略改为 `--policies stock4096 stock128`。纯 CPU 核验可在本仓库根目录执行，输入也支持归档 gzip。
 
 ```bash
-python -B -m unittest -v test_nine_streams
-python -B nine_streams_summary.py results/nine-streams-4b-20261129/baseline/cases.jsonl.gz
-python -B nine_streams_summary.py results/nine-streams-4b-20261129/paired/cases.jsonl.gz
+python -B -m unittest -v tests.test_nine_streams
+python -B -m checks.nine_streams_summary results/nine-streams-4b-20261129/baseline/cases.jsonl.gz
+python -B -m checks.nine_streams_summary results/nine-streams-4b-20261129/paired/cases.jsonl.gz
 ```
 
-[基线命令](baseline/monitor-result.json) · [配对命令](paired/monitor-result.json) · [基线配置](baseline/config.json) · [配对配置](paired/config.json) · [试验入口](../../nine_streams.py) · [归档检查](../../nine_streams_summary.py)
+[基线命令](baseline/monitor-result.json) · [配对命令](paired/monitor-result.json) · [基线配置](baseline/config.json) · [配对配置](paired/config.json) · [试验入口](../../experiments/nine_streams.py) · [归档检查](../../checks/nine_streams_summary.py)

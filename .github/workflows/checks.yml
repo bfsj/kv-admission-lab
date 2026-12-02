@@ -11,8 +11,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run dependency-free scheduler and archive tests
-        run: python -m unittest -v test_replay test_result_files
+        run: python -B -m unittest discover -s tests -v
       - name: Check every published request against the summary
-        run: python check_study.py results/capacity.json results/paced.json results/routing.json
+        run: python -B -m checks.check_study results/capacity.json results/paced.json results/routing.json
       - name: Recompute v2 studies from the recorded GPU runs
         run: python -B verify_release.py

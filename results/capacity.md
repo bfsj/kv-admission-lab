@@ -17,8 +17,8 @@
 在 README 中固定的 nano-vLLM 环境运行：
 
 ```sh
-python capacity_study.py --model /path/to/Qwen3-0.6B --devices 0 1 --output capacity.json
-python check_study.py capacity.json
+python -m experiments.capacity_study --model /path/to/Qwen3-0.6B --devices 0 1 --output capacity.json
+python -m checks.check_study capacity.json
 ```
 
 每个压缩 JSONL 记录保存一组实验的 300 个请求，包含请求编号、到达时间、排队等待、首 token 时间、最大后续间隔、实际生成长度和互斥的达标类别。校验程序重新计算指标并核对同档输入轨迹摘要。

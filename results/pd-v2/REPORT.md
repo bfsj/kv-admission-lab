@@ -6,7 +6,7 @@
 
 两种拓扑都运行两个独立进程，各自加载完整的 Qwen3-4B BF16、相同的 nano-vLLM 模型代码与贪心解码器。双副本从同一 FCFS 队列取工单，空闲卡负责从输入一直到最后一个 token。1P1D 的 GPU 0 对整条 prompt 做 prefill，立刻发出首 token。据此时的模型状态，KV 恰好只含 prompt。GPU 0 按逻辑 token 顺序，从本机物理页取出所有层有效的 K 和 V，经 D2H 复制到 Linux `/dev/shm` 中两个共享缓冲槽中的一个；GPU 1 经 H2D 复制到自己的显存，按另一份物理页表写入目标位置，然后仅用上一步采出的 token 执行第一次 decode。这个步骤生成第二个输出 token。源/目标的逻辑页映射分别从物理页 `[2,0,3,1]`、`[1,3,0,2]` 取值，尾页只传有效位置。
 
-两个阶段可处理相邻工单，最多容纳两个尚未完成的交接。目标 worker 串行处理各工单至结束再归还缓冲槽。本次传输实际执行了 GPU→主机共享内存→GPU 拷贝，记录的路径不含 RDMA 或 GPU 直接 P2P。两卡位于不同 NUMA 节点，拓扑为 SYS。每卡各 4 个普通页、4 个固定历史诊断页，页长 256 token；两种拓扑都按 B=1、无跨请求前缀复用、固定长度忽略 EOS 执行。[模型 worker 与物理页搬运](../../pd_worker.py) · [调度与固定负载](../../pd_study.py) · [设备拓扑](topology.txt)
+两个阶段可处理相邻工单，最多容纳两个尚未完成的交接。目标 worker 串行处理各工单至结束再归还缓冲槽。本次传输实际执行了 GPU→主机共享内存→GPU 拷贝，记录的路径不含 RDMA 或 GPU 直接 P2P。两卡位于不同 NUMA 节点，拓扑为 SYS。每卡各 4 个普通页、4 个固定历史诊断页，页长 256 token；两种拓扑都按 B=1、无跨请求前缀复用、固定长度忽略 EOS 执行。[模型 worker 与物理页搬运](../../engine/pd_worker.py) · [调度与固定负载](../../experiments/pd_study.py) · [设备拓扑](topology.txt)
 
 ## 两种工作量配比
 
@@ -47,7 +47,7 @@ Qwen3-4B 每个输入 token 的 KV 有 147,456 字节。长入短出每轮向另
 
 独立诊断分别送入 255、256、257 token，覆盖尾页、刚好整页和新开一页。在目标 GPU 完成散写后，再从目标页读回所有有效行，与源端发出的 KV 逐字节计算 SHA-256。三个输入的源、目标哈希均一致。257-token 输入由源物理页 `[2,0]` 转至目标 `[1,3]`，包含 37,896,192 字节有效数据。
 
-另外每个位置都用独立参考页做全上下文完整重算，并强制送入同一参考 token 后再验下一步。3 条 × 5 步中，两种拓扑的预测彼此 **15/15 相同**；各自与完整重算 **14/15** 相同。共同差异发生在 257-token 请求的第 2 个输出，预测 271，参考取 198，两个候选在参考侧并列最高。正式自由生成则有 **126/128** 个配对完整输出完全一致。两次分歧均是长入短出工单 9 在第 2 步，双副本生成 220、PD 生成 320；该工单在另两轮完全一致。正式自由生成没有逐步采 logits，故保留这个差异，未作进一步归因。[独立审计](../../pd_check.py) · [对齐及传输哈希](summary.json)
+另外每个位置都用独立参考页做全上下文完整重算，并强制送入同一参考 token 后再验下一步。3 条 × 5 步中，两种拓扑的预测彼此 **15/15 相同**；各自与完整重算 **14/15** 相同。共同差异发生在 257-token 请求的第 2 个输出，预测 271，参考取 198，两个候选在参考侧并列最高。正式自由生成则有 **126/128** 个配对完整输出完全一致。两次分歧均是长入短出工单 9 在第 2 步，双副本生成 220、PD 生成 320；该工单在另两轮完全一致。正式自由生成没有逐步采 logits，故保留这个差异，未作进一步归因。[独立审计](../../checks/pd_check.py) · [对齐及传输哈希](summary.json)
 
 ## 复跑与验证
 
@@ -62,13 +62,13 @@ export PD_MODEL=/path/to/Qwen3-4B
 export CUDA_DEVICE_ORDER=PCI_BUS_ID REPLAY_GPUS=0,1
 export CUDA_VISIBLE_DEVICES=GPU-4a162cf8-b89c-c762-3ead-a0646cf6b020,GPU-525e2e74-7f40-caf7-ad9f-bf067ed324b4
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1
-python -B -s "$KV_REPO/results/pd-v2/monitor.py" "$KV_REPO/pd_study.py" > run.log 2>&1
-python -B "$KV_REPO/pd_check.py" .
+python -B -s "$KV_REPO/results/pd-v2/monitor.py" "$KV_REPO/experiments/pd_study.py" > run.log 2>&1
+python -B -m checks.pd_check .
 ```
 
-原运行用相同的环境变量，模型绝对路径为 `/data/optics/JD/SN/models/Qwen3-4B`，Python 命令为 `/home/optics/miniforge3/envs/JD_Pro/bin/python -B -s monitor.py pd_study.py`，输出重定向到 `run.log`。已在 Windows 仓库根目录执行下列离线命令，22 个区间（16 个正式）通过审计，两项回归通过，9 个文件 SHA-256 与服务器一致。
+原运行用相同的环境变量，模型绝对路径为 `/data/optics/JD/SN/models/Qwen3-4B`，Python 命令为 `/home/optics/miniforge3/envs/JD_Pro/bin/python -B -s monitor.py pd_study.py`，输出重定向到 `run.log`。归档时已在 Windows 仓库根目录核验 22 个区间（16 个正式），两项回归通过，9 个文件 SHA-256 与服务器一致。当前仓库的离线复核命令如下。
 
 ```sh
-python -B pd_check.py results/pd-v2
-python -B -m unittest -v pd_test
+python -B -m checks.pd_check results/pd-v2
+python -B -m unittest -v tests.test_pd
 ```

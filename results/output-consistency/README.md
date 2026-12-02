@@ -52,7 +52,7 @@ Qwen3-4B，BF16 贪心生成，单卡、每步预算 128 token、开启前缀缓
 从本仓库根目录运行。离线复核只用 Python 3.10+ 标准库，比较原归档 token 和 GPU 原始记录，检查监控、SHA-256，再逐字节复算四张 CSV。
 
 ```bash
-python -B check_output_consistency.py
+python -B -m checks.check_output_consistency
 ```
 
 重跑 GPU 实验需按[项目环境](../../README.md)准备本地 4B 权重和固定版本 nano-vLLM，设定 `MODEL`、`NANO_REPO` 和空闲物理卡 `GPU_INDEX`。实际使用 RTX 4090、PyTorch 2.11.0+cu128、FlashAttention 2.8.3.post1、Transformers 4.57.6。三个窗口各自从空载开始，独立重新加载模型。
@@ -70,14 +70,14 @@ for folder in "$OUT" "$OUT/crossover" "$OUT/relocation"; do
   if [[ "$folder" == "$OUT/relocation" ]]; then extra=(--crossover --relocate); fi
   (
     cd "$folder" || exit 1
-    "$PYTHON_BIN" "$KV_REPO/gpu_watch.py" --device "$GPU_INDEX" -- "$PYTHON_BIN" \
-      "$KV_REPO/probe_output_consistency.py" --data "$KV_REPO/results/cache-v2/data" \
+    "$PYTHON_BIN" -m experiments.gpu_watch --device "$GPU_INDEX" -- "$PYTHON_BIN" \
+      -m experiments.probe_output_consistency --data "$KV_REPO/results/cache-v2/data" \
       --model "$MODEL" --output probe.jsonl "${extra[@]}" > run.log 2>&1 || exit 1
     sha256sum probe.jsonl gpu.jsonl monitor-result.json run.log > remote-sha256.txt
   ) || exit 1
 done
-"$PYTHON_BIN" -B check_output_consistency.py --result "$OUT" --write
-"$PYTHON_BIN" -B check_output_consistency.py --result "$OUT"
+"$PYTHON_BIN" -B -m checks.check_output_consistency --result "$OUT" --write
+"$PYTHON_BIN" -B -m checks.check_output_consistency --result "$OUT"
 ```
 
 设备 UUID、驱动、模型三片权重 SHA-256 和上游提交及语法树核对结果见[环境指纹](runtime.json)。三个窗口分别记录 82、86、97 次采样，采样起点间隔分别为 1.087–1.177、1.109–1.210、1.105–1.200 秒。各窗口开始前连续 15 次利用率为零且无可见计算进程，运行期间未检测到其他计算 PID，更短且未被捕获的活动无法排除。两次更早的启动分别在解析脚本和导入环境时退出，均未获得推理样本，日志保留在[启动记录](launches/)。[主监控](gpu.jsonl) · [主运行命令](monitor-result.json) · [交叉对照监控](crossover/gpu.jsonl) · [交叉对照命令](crossover/monitor-result.json) · [地址对照监控](relocation/gpu.jsonl) · [地址对照命令](relocation/monitor-result.json)

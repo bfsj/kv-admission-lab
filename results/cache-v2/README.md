@@ -51,7 +51,7 @@
 
 - **原调度**是固定提交的 nano-vLLM 行为。队首输入太长时本来也能分块，一个执行批次只包含 prefill 或 decode。
 - **混合调度**先排 decode，再把新输入分到同一步剩余预算中。两种调度都使用普通准入；用 128、512 两种总预算分别比较。
-- **关闭跨请求前缀复用**会停止发布完整前缀页，每个请求仍保存自己的历史 KV。开关同时改变前缀哈希维护的主机工作量，整轮延迟之差包括这部分。[缓存开关](../../cache_policy.py) · [混合调度](../../chunked_prefill.py)
+- **关闭跨请求前缀复用**会停止发布完整前缀页，每个请求仍保存自己的历史 KV。开关同时改变前缀哈希维护的主机工作量，整轮延迟之差包括这部分。[缓存开关](../../engine/cache_policy.py) · [混合调度](../../engine/chunked_prefill.py)
 
 ## 测量方法
 
@@ -68,12 +68,12 @@
 ```sh
 export PYTHONPATH="$KV_REPO:$NANO_REPO${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
-python -Bs "$KV_REPO/gpu_watch.py" --device 2 -- python -Bs "$KV_REPO/cache_factorial.py" \
+python -Bs -m experiments.gpu_watch --device 2 -- python -Bs -m experiments.cache_factorial \
   --model "$MODEL" --count 128 --trials 4 --out data
-python -B "$KV_REPO/check_cache_factorial.py" data
+python -B -m checks.check_cache_factorial data
 ```
 
-在仓库根目录离线复核归档可运行 `python -B check_cache_factorial.py results/cache-v2/data`。如要使用与实测逐字节相同的 benchmark，将[运行时 14 个源码文件](measured-sources.zip)解压到独立目录，并从该目录启动其中的 `cache_factorial.py`。测量完成后主分支补了路由边界校验：恰好 256-token 的单页 prompt 仍需计算最后一页，路由器只能从第 257 个 token 起预估命中首个整页。这里的单卡工单实验不调用跨卡选路逻辑。[上游环境回归日志](integration-tests.log)
+在仓库根目录离线复核归档可运行 `python -B -m checks.check_cache_factorial results/cache-v2/data`。如要使用与实测逐字节相同的 benchmark，将[运行时 14 个源码文件](measured-sources.zip)解压到独立目录，并从该目录启动其中的 `cache_factorial.py`。测量完成后主分支补了路由边界校验：恰好 256-token 的单页 prompt 仍需计算最后一页，路由器只能从第 257 个 token 起预估命中首个整页。这里的单卡工单实验不调用跨卡选路逻辑。[上游环境回归日志](integration-tests.log)
 
 主运行有 679 个设备快照，包括连续 15 个 0% 利用率且无可见计算 PID 的空闲基线；随后采样中均未检测到目标卡上的组外计算进程。最大采样起点间隔 1.32 秒，每组正式工单有 10–26 个样本。64 个短诊断区间中有 25 个区间内部没有采样点；这些回放只能由前后快照包围，无法单独证明区间内无其他活动。其他物理卡、共享主机以及短时负载亦限制外推。四轮极值描述本次波动。[实际命令和结束状态](monitor-result.json) · [GPU 采样](gpu.jsonl) · [服务器归档校验和](remote-sha256.txt)
 

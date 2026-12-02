@@ -1,6 +1,6 @@
 # 推理服务遇到 worker 退出、KV 页耗尽和网关重启
 
-两张 RTX 4090 各运行一个完整的 Qwen3-4B BF16 副本。客户端通过真实 HTTP/SSE 连接收发数据，进程级故障只作用于探针自己创建的网关或 worker。三轮均观察到故障卡上的流明确结束，另一张卡继续生成；页池满时排队的请求在取消释放页后完成；网关重启后能重读客户端已收到的事件，两个副本分别接到了新请求。[HTTP 探针](../../fault_probe.py) · [实验网关和模型入口](../../fault_lab_gateway.py)
+两张 RTX 4090 各运行一个完整的 Qwen3-4B BF16 副本。客户端通过真实 HTTP/SSE 连接收发数据，进程级故障只作用于探针自己创建的网关或 worker。三轮均观察到故障卡上的流明确结束，另一张卡继续生成；页池满时排队的请求在取消释放页后完成；网关重启后能重读客户端已收到的事件，两个副本分别接到了新请求。[HTTP 探针](../../experiments/fault_probe.py) · [实验网关和模型入口](../../experiments/fault_lab_gateway.py)
 
 ## 三种故障怎样注入、怎样对账
 
@@ -10,7 +10,7 @@
 | 健康卡 KV 页耗尽 | 780-token 输入用完健康 worker 四个 256-token 页，提交另一条请求。观测到可分配页为 0、固定占用 4 页、队列等待 1 条后，客户端关闭长流。 | 三轮均观察到该等待请求完成 5 token，服务累计取消 1，活跃请求归零，健康卡全部 4 页可再次分配。超过单卡上下文预算的独立请求三轮均返回 HTTP 400。这里耗尽的是配置的 KV 页池。 |
 | 网关进程被杀 | 客户端完整解析第三个 SSE token 之后，探针终止网关，在原端口和同一 SQLite 日志上启动新网关，重载模型。用原请求 ID 对账，按游标 3 重放，然后同时发两条新请求。 | 已收的 3 个事件在三轮均可按编号逐字段读回（共 9/9）；游标 3 之后每轮均只有第 4 个、内容为 gateway restarted 的错误终态。新请求 6/6 完成，每轮两张卡各完成一条。 |
 
-每轮共 8 条被接受请求，SQLite 最终状态均为 5 条完成、2 条错误、1 条取消。额外那条 HTTP 400 在接纳前返回。校验器从持久日志独立读出每条事件，与客户端记录的编号、token ID、文本、终态和响应头中的请求 ID 对账。[核验程序](../../check_fault_study.py) · [第一轮客户端](gpu/data/round-1/observations.json) · [第一轮 SQLite](gpu/data/round-1/events.sqlite) · [第二轮客户端](gpu/data/round-2/observations.json) · [第三轮客户端](gpu/data/round-3/observations.json)
+每轮共 8 条被接受请求，SQLite 最终状态均为 5 条完成、2 条错误、1 条取消。额外那条 HTTP 400 在接纳前返回。校验器从持久日志独立读出每条事件，与客户端记录的编号、token ID、文本、终态和响应头中的请求 ID 对账。[核验程序](../../checks/check_fault_study.py) · [第一轮客户端](gpu/data/round-1/observations.json) · [第一轮 SQLite](gpu/data/round-1/events.sqlite) · [第二轮客户端](gpu/data/round-2/observations.json) · [第三轮客户端](gpu/data/round-3/observations.json)
 
 | GPU 轮次 | worker 故障指令到客户端错误（ms） | 新网关启动到健康（s） | 杀网关到再次健康（s） | 故障检查窗口内 GPU 采样数 |
 |---|---:|---:|---:|---:|
@@ -23,7 +23,7 @@
 ## 可恢复的内容
 
 - 副本检测到批次派发或接收失败后，被从路由候选中剔除。该副本上其他在途或排队的流也收到错误终态。此次双卡实验对正在输出的故障流进行了逐条核查。空闲副本退出后，检测可能延迟到下一次派发，该次请求可能先收到 HTTP 200 再收到 SSE error。重新启动网关时重新建立路由及 worker。
-- `--journal PATH` 开启时，每个 SSE 事件先以 SQLite FULL 同步提交，再写入连接。客户端的游标表示它已处理的最大连续序号，服务端保存可重读的事件。新网关对上一个网关的未完成请求追加一次中断终态；恢复涵盖已保存事件，继续生成未完成的回答需要新请求。重启时也未恢复上一代 KV 显存内容。该实验使用单网关独占日志、同机磁盘；默认服务关闭逐 token 记录。持久日志的吞吐成本需要独立测量。[事件日志实现](../../event_journal.py) · [服务命令和重放接口](../../serving.md)
+- `--journal PATH` 开启时，每个 SSE 事件先以 SQLite FULL 同步提交，再写入连接。客户端的游标表示它已处理的最大连续序号，服务端保存可重读的事件。新网关对上一个网关的未完成请求追加一次中断终态；恢复涵盖已保存事件，继续生成未完成的回答需要新请求。重启时也未恢复上一代 KV 显存内容。该实验使用单网关独占日志、同机磁盘；默认服务关闭逐 token 记录。持久日志的吞吐成本需要独立测量。[事件日志实现](../../engine/event_journal.py) · [服务命令和重放接口](../../docs/serving.md)
 - 独立的 CPU 实验也跑了三轮，使用真实服务调度器、SQLite、HTTP/SSE、两个单独进程中的可控 token 生成器，采用同样的 8 条请求与断言。综合回归在无可见 GPU 的环境中运行 16 项通过，涵盖公开 HTTP 入口的四组调度/缓存开关（同前缀从 0 到 256 token 命中）、幂等终态、独占日志、共享页引用及在途取消。[CPU 原始数据](cpu/environment.json) · [回归日志](integrated-regression.log)
 
 ## 设备、监控和复跑
@@ -37,23 +37,24 @@ GPU 正式目录 `/data/optics/JD/SN/fault-v2-final-fu3LGhkB/gpu`，CPU 目录 `
 在仓库根目录可直接离线复核，Python 标准库足够。18 份冻结的原始记录和回归日志与远端 SHA-256 逐项一致。[GPU 审计结果](gpu-audit.json) · [CPU 审计结果](cpu-audit.json) · [服务器校验和](remote-sha256.txt)
 
 ```sh
-python -B check_fault_study.py results/fault-v2/gpu/data --monitor results/fault-v2/gpu
-python -B check_fault_study.py results/fault-v2/cpu
+python -B -m checks.check_fault_study results/fault-v2/gpu/data --monitor results/fault-v2/gpu
+python -B -m checks.check_fault_study results/fault-v2/cpu
 ```
 
-Linux 真实复跑需准备[仓库服务环境](../../serving.md)，将固定版本 nano-vLLM 加入 `PYTHONPATH`。以下示例从仓库根目录开始，输出写入全新目录。GPU 门禁按物理 0/1 监控，用设备 UUID 固定 CUDA 的可见顺序。重跑前将 MODEL 改为实际模型目录。
+Linux 真实复跑需准备[仓库服务环境](../../docs/serving.md)，将固定版本 nano-vLLM 加入 `PYTHONPATH`。以下示例从仓库根目录开始，输出写入全新目录。GPU 门禁按物理 0/1 监控，用设备 UUID 固定 CUDA 的可见顺序。重跑前替换模型和上游仓库路径。归档监控器以脚本方式启动探针，因此 FAULT_SOURCE 指向当前运行探针所在的 experiments 目录。
 
 ```bash
-export FAULT_SOURCE="$PWD"
+export KV_REPO="$PWD"
+export FAULT_SOURCE="$KV_REPO/experiments"
 export MODEL=/data/optics/JD/SN/models/Qwen3-4B
 export OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 PYTHONNOUSERSITE=1
-export PYTHONPATH="/data/optics/JD/SN/kv-serving-NhlsnZ/.api-deps:/data/optics/JD/SN/nano-vllm"
-python -Bs -m unittest -v test_fault_service test_event_journal test_stream test_cache_policy test_chunked_prefill
-CUDA_VISIBLE_DEVICES='' python -Bs fault_probe.py --rounds 3 --out "$(mktemp -d)/cpu"
+export PYTHONPATH="$KV_REPO:/path/to/pinned/nano-vllm${PYTHONPATH:+:$PYTHONPATH}"
+python -Bs -m unittest -v tests.test_fault_service tests.test_event_journal tests.test_stream tests.test_cache_policy tests.test_chunked_prefill
+CUDA_VISIBLE_DEVICES='' python -Bs -m experiments.fault_probe --rounds 3 --out "$(mktemp -d)/cpu"
 run_dir=$(mktemp -d)
 cd "$run_dir"
 export REPLAY_GPUS=0,1 CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES="$(nvidia-smi -i 0 --query-gpu=uuid --format=csv,noheader),$(nvidia-smi -i 1 --query-gpu=uuid --format=csv,noheader)"
-python -Bs "$FAULT_SOURCE/results/fault-v2/pair_monitor.py" "$FAULT_SOURCE/results/fault-v2/gpu_entry.py"
-python -B "$FAULT_SOURCE/check_fault_study.py" data --monitor .
+python -Bs "$KV_REPO/results/fault-v2/pair_monitor.py" "$KV_REPO/results/fault-v2/gpu_entry.py"
+python -B -m checks.check_fault_study data --monitor .
 ```

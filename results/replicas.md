@@ -34,5 +34,5 @@
 在与性能测试相同的 Linux CUDA 环境中运行：
 
 ```sh
-python replica_audit.py --model /path/to/Qwen3-0.6B --devices 0 1 --output audit.json
+python -m checks.replica_audit --model /path/to/Qwen3-0.6B --devices 0 1 --output audit.json
 ```

@@ -7,8 +7,8 @@
 work 对每个已有请求计入尚未计算的上下文 token，并将剩余生成上限截到 24，每个估计的 decode token 按 16 个输入 token 加权；新请求在该卡命中首块时减去 256 个输入 token。这两个常量是实验用启发式。真实 API 中请求可在 EOS 提前结束，固定长度实验对生成工作量的预测更有利。
 
 ```sh
-python routing_study.py --model /path/to/Qwen3-0.6B --devices 0 1 --output routing.json
-python check_study.py routing.json
+python -m experiments.routing_study --model /path/to/Qwen3-0.6B --devices 0 1 --output routing.json
+python -m checks.check_study routing.json
 ```
 
 | 到达率 | 路由 | 达标请求/s | 冷请求等待 P95 (ms) | 首次接纳命中数 | 每轮达标数/300 |

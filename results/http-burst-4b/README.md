@@ -31,15 +31,15 @@
 在仓库根目录离线复核，校验器会从每条请求重算分位数以及成功、拒绝比例，检查服务器计数、页回收和 GPU 采样覆盖区间。
 
 ```sh
-python -B check_stream_load.py results/http-burst-4b
-python -B -m unittest -v test_stream_load_probe
+python -B -m checks.check_stream_load results/http-burst-4b
+python -B -m unittest -v tests.test_stream_load_probe
 ```
 
-按[部署说明](../../serving.md)安装后端与 HTTP 依赖并准备 Qwen3-4B。在干净的专用设备上从仓库根目录启动服务，在同一主机另一个终端运行探针。服务启动器使用进程内 GPU 编号。
+按[部署说明](../../docs/serving.md)安装后端与 HTTP 依赖并准备 Qwen3-4B。在干净的专用设备上从仓库根目录启动服务，在同一主机另一个终端运行探针。服务启动器使用进程内 GPU 编号。
 
 ```sh
-CUDA_VISIBLE_DEVICES=1 python -B stream_api.py --model /path/to/Qwen3-4B --devices 0 --pages 16 --port 8080
-python -B stream_load_probe.py --url http://127.0.0.1:8080 --below 64 --above 192 --repeats 3 --max-tokens 16 --sample-ms 50 --output http.json
+CUDA_VISIBLE_DEVICES=1 python -B -m engine.stream_api --model /path/to/Qwen3-4B --devices 0 --pages 16 --port 8080
+python -B -m experiments.stream_load_probe --url http://127.0.0.1:8080 --below 64 --above 192 --repeats 3 --max-tokens 16 --sample-ms 50 --output http.json
 ```
 
-原实验把服务与探针放在同一受监控的进程组，从新的输出目录运行 `python -B ../gpu_watch.py --device 1 -- /path/to/python -s -B ../http_run.py`。保留的[启动驱动](recorded_driver.py)是当时的 `http_run.py`，复用到其他机器时应将源文件放在与驱动相同的目录，并调整其中的模型及 nano-vLLM 路径。[实际命令、包版本与源文件指纹](environment.json) · [逐条 HTTP 结果、指标采样和恢复记录](http.json.gz) · [GPU 原始采样](gpu.jsonl.gz) · [监控结束状态](monitor-result.json)
+原实验把服务与探针放在同一受监控的进程组，从新的输出目录运行 `python -B ../gpu_watch.py --device 1 -- /path/to/python -s -B ../http_run.py`。保留的[启动驱动](recorded_driver.py)是当时的 `http_run.py`，如需逐项重放这个历史驱动，可取目录整理前的提交 `3767302`，按驱动中的相对路径放好当时的平铺脚本，并替换机器上的模型和 nano-vLLM 路径。上面两条命令使用当前目录结构。[实际命令、包版本与源文件指纹](environment.json) · [逐条 HTTP 结果、指标采样和恢复记录](http.json.gz) · [GPU 原始采样](gpu.jsonl.gz) · [监控结束状态](monitor-result.json)

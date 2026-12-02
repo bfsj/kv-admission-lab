@@ -44,14 +44,14 @@
 
 ## 如何复核
 
-从仓库任意位置运行 `check_cache_repeat.py`，只需 Python 3.10+ 标准库。以下命令假定当前目录为仓库根目录。第一条只读复核两个窗口的原始 SHA-256、实际执行顺序、GPU 归属、每条工单的页号、输出 token 及时间线。加上 `--write` 可重新生成三个 CSV 和汇总 JSON。第二条用反例检查轮次错位和单条请求跨轮输出变化。
+在仓库根目录执行以下命令，只需 Python 3.10+ 标准库。第一条只读复核两个窗口的原始 SHA-256、实际执行顺序、GPU 归属、每条工单的页号、输出 token 及时间线。加上 `--write` 可重新生成三个 CSV 和汇总 JSON。第二条用反例检查轮次错位和单条请求跨轮输出变化。
 
 ```sh
-python -B check_cache_repeat.py
-python -B -m unittest -v test_cache_repeat test_cache_evidence
+python -B -m checks.check_cache_repeat
+python -B -m unittest -v tests.test_cache_repeat tests.test_cache_evidence
 ```
 
-实测将复核脚本、所需标准库项目模块和这两个结果目录复制到独立临时目录，移除 `PYTHONPATH`，从另一个当前目录启动脚本。64 组、224 对输出和两个监控窗口均通过，5 个单元测试通过。可从本仓库克隆后直接复算，无须访问原服务器。
+早期平铺目录版本的独立复核将复核脚本、所需标准库项目模块和这两个结果目录复制到独立临时目录，移除 `PYTHONPATH`，从另一个当前目录启动脚本。64 组、224 对输出和两个监控窗口均通过，5 个单元测试通过。可从本仓库克隆后直接复算，无须访问原服务器。
 
 前四轮原始数据在 [cache-v2](../cache-v2/README.md)，后四轮的原始 [输入](data/trace.jsonl)、[预热](data/warmup.jsonl)、[正式测量](data/cases.jsonl)、[命令与退出状态](monitor-result.json)、[运行日志](run.log)、[GPU 采样](gpu.jsonl) 和 [校验和](remote-sha256.txt) 位于本目录。两个进程各自装载模型并预热八个配置。每个配置都使用空的逻辑页池开始。后四轮延续前四轮的配置轮换顺序，使用原封存的 14 个源文件，单独的 [运行入口](repeat_tickets.py) 只负责选轮次和记录环境。九流注入与完整重算参考沿用首个窗口的归档，九流仍为四轮。
 
@@ -73,5 +73,5 @@ export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTE
 python -Bs source/gpu_watch.py --device 2 -- python -Bs repeat_tickets.py \
   --source source --original "$REPO/results/cache-v2" --model "$MODEL" --out data > run.log 2>&1
 sha256sum data/{cases,trace,warmup}.jsonl data/environment.json gpu.jsonl monitor-result.json run.log > remote-sha256.txt
-python -B "$REPO/check_cache_repeat.py" --original "$REPO/results/cache-v2" --repeat "$RUN"
+PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}" python -B -m checks.check_cache_repeat --original "$REPO/results/cache-v2" --repeat "$RUN"
 ```
