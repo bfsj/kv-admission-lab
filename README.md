@@ -1,8 +1,22 @@
 # KV Admission Lab
 
-多条推理请求争用有限的 KV 缓存时，怎样让已经开始输出的请求少停顿，同时让新请求尽早拿到首 token？这个项目从单 worker 的排队规则开始，在 Qwen3 上测试多副本路由、分块调度和服务故障恢复。第一次阅读可以从[项目一页纸](docs/OVERVIEW.md)开始，再按问题查阅 [v2 实验总览](docs/V2.md)。
+KV Admission Lab 用固定的请求轨迹和 KV 页预算，对比 LLM 推理服务的接纳、路由和批调度策略。GPU 后端使用固定版本的 nano-vLLM。每个副本独立管理 KV 页，请求分配到副本后在同一张卡上完成生成。[服务结构与默认配置](docs/OVERVIEW.md) · [实验结果](docs/V2.md)
 
-## 目录与复核入口
+## 快速开始
+
+在仓库根目录运行，只需 Python 3.10+ 和标准库。
+
+```sh
+# 用同一批合成请求比较 FCFS、缓存优先和带预留页的接纳策略
+python -m experiments.replay --seed 17 --count 300 --pages 12
+
+# 从已发布的 GPU 记录重算指标，核对缓存页和输出 token
+python -B verify_release.py
+```
+
+启动实际推理服务需要 Linux、CUDA、兼容的 FlashAttention 和本地模型权重。服务通过 `POST /generate` 返回流式 token，通过 `GET /metrics` 暴露各副本的队列和页占用。[服务启动与请求示例](docs/serving.md)
+
+## 仓库结构
 
 | 目录 | 可以找到什么 |
 | --- | --- |
@@ -12,16 +26,6 @@
 | [checks/](checks/) | 从归档重新计算指标、检查页号和输出 token 的程序。[八轮配对复核](checks/check_cache_repeat.py) |
 | [tests/](tests/) | 调度行为、服务和核验程序的回归测试 |
 | [docs/](docs/) | 设计与运行说明。[混合调度的执行过程](docs/mixed-prefill.md) · [启动流式 API](docs/serving.md) |
-
-在仓库根目录执行以下命令即可复算 v2 归档。它只用 Python 标准库，在临时副本里读取随仓库发布的实测数据，无需 GPU 或模型权重。
-
-```sh
-python -B verify_release.py
-```
-
-早期报告和外部学习手册若引用根目录下的 `stream_api.py` 或 `replica_bench.py`，可在[目录整理前的源码快照](https://github.com/bfsj/kv-admission-lab/tree/3767302b9b7f1393bb5120b6ed0511a22e770680)中按原路径查阅。各次 GPU 测量使用的源码版本和指纹，以对应实验归档为准。
-
-还可以按主题查阅[单卡与双副本的 36 组实测](results/replicas.md)、[原始 JSON](results/rtx4090-replicas.json)、[容量边界](results/capacity.md)、[长短工单的路由对照](results/routing.md)和[九流干扰、混合调度与 HTTP 过载](results/serving-study-20261129.md)。
 
 ## 单 worker 的三种接纳策略
 
@@ -36,13 +40,6 @@ python -B verify_release.py
 每轮最多接纳一个请求，再推进上一轮仍活跃的请求。页池按引用计数共享首个完整前缀页，私有尾部按需增长。空间不足时先回收闲置前缀，再抢占活跃请求。恢复时使用已有首个前缀页，重算丢失的上下文。每个请求都带有已知的输出长度上限。
 
 ## 复现调度实验
-
-Python 3.10+，默认实验仅使用标准库。在仓库根目录运行：
-
-```sh
-python -m unittest -v
-python -m experiments.replay --seed 17 --count 300 --pages 12
-```
 
 默认流量每 55 ms 同时到达 8 条请求。热组从三个固定首段中抽样，冷组各有独立首段。组别由流量生成器定义，实际命中取决于当时的页池。输出包含输入轨迹的 SHA-256、三种策略的配置和结果。
 
