@@ -60,6 +60,7 @@ def main():
         with ZipFile(root / "results/router-gpu-replay.zip") as archive:
             archive.extractall(router)
         run(router, "analyze.py", "completed-03")
+        run(root, "-m", "checks.check_routing_probe")
         run(root, "-m", "checks.check_cache_repeat")
         run(root, "-m", "checks.check_output_consistency")
 

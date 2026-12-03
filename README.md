@@ -76,6 +76,8 @@ python -m experiments.model_replay --model /path/to/Qwen3-0.6B
 
 单卡比较上游调度器（stock）和带保护的接纳策略（guarded）。guarded 在长等待队首出现前，从前八个候选中优先选可接纳且命中块最多的请求，并在分配时给将要跨页的运行中序列留出 KV 块。双卡增加三种路由：轮询、最少未完成请求、缓存亲和。亲和路由只考虑已有首个完整前缀页、且未完成请求数至多比最空闲卡多一条的副本。所有策略共用相同的自然淘汰和抢占机制。
 
+在双 RTX 4090 上，将同一份 Qwen3-4B 热工单分别发往能复用 256 个 token 的副本和需要重算的空卡。两卡都空闲时，缓存卡的首 token 早 9.9 ms；缓存卡已有 8 条未完成请求时，首 token 晚 62.9 ms。两档各含 16 对独立回放。[逐对时延、排队分解与离线复算](results/routing-probe-4b/README.md)
+
 Linux CUDA 环境需安装与 PyTorch 匹配的 FlashAttention 2，并使用固定的 nano-vLLM 版本。在已有模型和所需依赖的环境中运行：
 
 ```sh
